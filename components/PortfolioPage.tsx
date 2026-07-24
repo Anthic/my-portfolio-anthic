@@ -8,6 +8,7 @@ import Navbar from "@/components/Navbar/Navbar";
 import NavbarDropAnimation from "@/components/Navbar/NavbarDropAnimation";
 import Hero from "@/components/Hero/Hero";
 import ScrollHijackSection from "@/components/ScrollHijack/ScrollHijackSection";
+import ExhibitionSection from "@/components/Exhibition/ExhibitionSection";
 
 import BackToTop from "@/components/BackToTop/BackToTop";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -96,7 +97,8 @@ export default function PortfolioPage() {
           {/* ── ScrollHijackSection: Stats → About Me slide transition ─ */}
           <ScrollHijackSection trigger={loaded} />
 
-   
+          {/* ── ExhibitionSection: 3D Exhibition Gallery Transition ─── */}
+          <ExhibitionSection trigger={loaded} />
         </main>
         <BackToTop />
       </SmoothScroll>
