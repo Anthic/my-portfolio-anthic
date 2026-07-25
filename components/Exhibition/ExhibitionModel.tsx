@@ -147,30 +147,30 @@ export default function ExhibitionModel({
     });
   }, [clonedScene, beamTexture]);
 
-  // Responsive aspect-ratio model scale
+  // Responsive aspect-ratio model scale - balanced for clean room proportion
   const aspectMultiplier = Math.max(1, viewport.aspect / 1.6);
-  const baseScale = 3.2 * aspectMultiplier;
+  const baseScale = 3.4 * aspectMultiplier;
 
   useFrame((_, delta) => {
     if (!groupRef.current) return;
-    const targetScale = baseScale * (1.0 + scrollProgress * 0.6);
+    const targetScale = baseScale * (1.0 + scrollProgress * 0.4);
     const damp = Math.min(1, delta * 5.0);
 
     // Scale group on scroll
     groupRef.current.scale.x = THREE.MathUtils.lerp(
       groupRef.current.scale.x,
       targetScale,
-      damp
+      damp,
     );
     groupRef.current.scale.y = THREE.MathUtils.lerp(
       groupRef.current.scale.y,
       targetScale,
-      damp
+      damp,
     );
     groupRef.current.scale.z = THREE.MathUtils.lerp(
       groupRef.current.scale.z,
       targetScale,
-      damp
+      damp,
     );
 
     // Dynamic brightness scaling when camera moves close to screen
@@ -179,7 +179,7 @@ export default function ExhibitionModel({
       spotLightRef.current.intensity = THREE.MathUtils.lerp(
         spotLightRef.current.intensity,
         targetSpotIntensity,
-        damp
+        damp,
       );
     }
 
@@ -188,7 +188,7 @@ export default function ExhibitionModel({
       screenFillLightRef.current.intensity = THREE.MathUtils.lerp(
         screenFillLightRef.current.intensity,
         targetFillIntensity,
-        damp
+        damp,
       );
     }
   });
@@ -196,18 +196,25 @@ export default function ExhibitionModel({
   return (
     <group ref={groupRef}>
       {/* ── HDRI Environment Ambient Map ───────────────────────────── */}
-      <Environment files={hdrPath} background={false} environmentIntensity={0.90} />
+      <Environment
+        files={hdrPath}
+        background={false}
+        environmentIntensity={0.9}
+      />
 
       {/* ── Ambient Scene Lighting ─────────────────────────────────── */}
       <ambientLight intensity={0.95} color="#e8efff" />
 
-      {/* ── Target Object at Floor Spotlight Pool ─────────────────── */}
-      <primitive object={spotLightTargetRef.current} position={[2, 2, -2.0]} />
+      {/* ── Target Object Centered on Whiteboard Screen ────────────── */}
+      <primitive
+        object={spotLightTargetRef.current}
+        position={[0, 2.3, -2.5]}
+      />
 
       {/* ── Hanging Projector Spotlight (Originating from Projector Lens) ── */}
       <spotLight
         ref={spotLightRef}
-        position={[0, 3.8, 0.5]}
+        position={[0, 4.8, 0.5]}
         target={spotLightTargetRef.current}
         intensity={9.0}
         angle={0.78}
