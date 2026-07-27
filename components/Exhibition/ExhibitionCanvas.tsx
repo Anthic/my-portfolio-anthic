@@ -8,6 +8,7 @@ import ExhibitionCameraRig from "./ExhibitionCameraRig";
 
 type ExhibitionCanvasProps = {
   scrollProgress: number;
+  onScreenHoverChange?: (hovered: boolean) => void;
 };
 
 function CanvasLoader() {
@@ -16,6 +17,7 @@ function CanvasLoader() {
 
 export default function ExhibitionCanvas({
   scrollProgress,
+  onScreenHoverChange,
 }: ExhibitionCanvasProps) {
   return (
     <div className="relative w-full h-full bg-[#080808] overflow-hidden">
@@ -38,7 +40,10 @@ export default function ExhibitionCanvas({
         style={{ width: "100%", height: "100%" }}
       >
         <Suspense fallback={<CanvasLoader />}>
-          <ExhibitionModel scrollProgress={scrollProgress} />
+          <ExhibitionModel
+            scrollProgress={scrollProgress}
+            onScreenHoverChange={onScreenHoverChange}
+          />
           <ExhibitionCameraRig scrollProgress={scrollProgress} />
         </Suspense>
       </Canvas>

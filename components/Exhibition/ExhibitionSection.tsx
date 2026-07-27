@@ -11,7 +11,28 @@ type ExhibitionSectionProps = {
 export default function ExhibitionSection({ trigger = true }: ExhibitionSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
+  const customCursorRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScreenHovered, setIsScreenHovered] = useState(true);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePos({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  useEffect(() => {
+    if (!customCursorRef.current) return;
+    gsap.to(customCursorRef.current, {
+      x: mousePos.x,
+      y: mousePos.y,
+      duration: 0.08,
+      ease: "power1.out",
+    });
+  }, [mousePos]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -57,9 +78,37 @@ export default function ExhibitionSection({ trigger = true }: ExhibitionSectionP
       <div
         ref={stickyRef}
         className="sticky top-0 w-full h-[100dvh] overflow-hidden z-10 bg-[#080808]"
+        style={{ cursor: isScreenHovered ? "none" : "auto" }}
+        onMouseEnter={() => setIsScreenHovered(true)}
+        onMouseLeave={() => setIsScreenHovered(false)}
       >
         {/* ── Three.js / R3F Canvas Scene ────────────────────────────── */}
-        <ExhibitionCanvas scrollProgress={scrollProgress} />
+        <ExhibitionCanvas
+          scrollProgress={scrollProgress}
+          onScreenHoverChange={setIsScreenHovered}
+        />
+
+        {/* ── RAW CUSTOM BLACK SVG HOVER CURSOR ("/svg/Swipe Left.svg") ────────────── */}
+        <div
+          ref={customCursorRef}
+          className={`fixed top-0 left-0 pointer-events-none z-[9999] transition-all duration-200 ease-out -translate-x-1/2 -translate-y-1/2 ${
+            isScreenHovered ? "scale-100 opacity-100" : "scale-0 opacity-0"
+          }`}
+        >
+          <div className="relative flex flex-col items-center justify-center select-none">
+            {/* Original Black SVG Animated Swipe Hand Icon */}
+            <img
+              src="/svg/Swipe Left.svg"
+              alt="Swipe Left Gesture"
+              className="w-16 h-16 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.85)]"
+            />
+
+            {/* Black SWIPE Text Label */}
+            <span className="text-black text-[11px] font-mono font-black tracking-widest uppercase drop-shadow-[0_0_5px_rgba(255,255,255,0.9)] mt-0.5">
+              SWIPE
+            </span>
+          </div>
+        </div>
 
         {/* ── OVERLAY 1: Solid Black Header Banner extending to Whiteboard (50vh) ──── */}
         <div

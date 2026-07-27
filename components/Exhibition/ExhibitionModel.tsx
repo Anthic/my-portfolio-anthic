@@ -1,22 +1,31 @@
 "use client";
 
-import { useMemo, useEffect, useRef } from "react";
+import { useMemo, useEffect, useRef, useState } from "react";
 import { useGLTF, Environment, useTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
+import { gsap } from "@/lib/gsap";
 import * as THREE from "three";
 
 type ExhibitionModelProps = {
   modelPath?: string;
   hdrPath?: string;
   beamTexturePath?: string;
+  projectImagePath?: string;
   scrollProgress?: number;
+  onScreenHoverChange?: (hovered: boolean) => void;
 };
+
+const PROJECT_IMAGES = [
+  "/projects/easyfile.png",
+  "/projects/atlash.ai.png",
+];
 
 export default function ExhibitionModel({
   modelPath = "/model/final-scene.glb",
   hdrPath = "/model/dikhololo_night_1k.hdr",
   beamTexturePath = "/images/beam_linear_1024x2048.png",
   scrollProgress = 0,
+  onScreenHoverChange,
 }: ExhibitionModelProps) {
   const { scene } = useGLTF(modelPath);
   const groupRef = useRef<THREE.Group>(null);
@@ -25,8 +34,14 @@ export default function ExhibitionModel({
   const spotLightTargetRef = useRef<THREE.Object3D>(new THREE.Object3D());
   const { viewport } = useThree();
 
-  // Load the wall light beam texture
+  // Load the wall light beam texture and array of project image textures
   const beamTexture = useTexture(beamTexturePath);
+  const projectTextures = useTexture(PROJECT_IMAGES);
+
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+  const [transitionProgress, setTransitionProgress] = useState(1);
+  const prevProjectIndex = useRef(0);
+  const pointerDownX = useRef<number | null>(null);
 
   useEffect(() => {
     if (beamTexture) {
@@ -35,6 +50,50 @@ export default function ExhibitionModel({
       beamTexture.needsUpdate = true;
     }
   }, [beamTexture]);
+
+  useEffect(() => {
+    projectTextures.forEach((tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.flipY = true;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = 16;
+      tex.center.set(0.5, 0.5);
+      tex.rotation = 0;
+      tex.repeat.set(1.0, 1.0);
+      tex.needsUpdate = true;
+    });
+  }, [projectTextures]);
+
+  const switchProject = (nextIdx: number) => {
+    if (nextIdx === activeProjectIndex) return;
+    prevProjectIndex.current = activeProjectIndex;
+    setActiveProjectIndex(nextIdx);
+    setTransitionProgress(0);
+
+    const obj = { progress: 0 };
+    gsap.to(obj, {
+      progress: 1,
+      duration: 0.55,
+      ease: "power2.inOut",
+      onUpdate: () => {
+        setTransitionProgress(obj.progress);
+      },
+    });
+  };
+
+  const handleNext = () => {
+    switchProject((activeProjectIndex + 1) % PROJECT_IMAGES.length);
+  };
+
+  const handlePrev = () => {
+    switchProject(
+      (activeProjectIndex - 1 + PROJECT_IMAGES.length) % PROJECT_IMAGES.length
+    );
+  };
 
   // Dynamic radial dark blur gradient texture for behind the whiteboard screen
   const backdropBlurTexture = useMemo(() => {
@@ -62,86 +121,80 @@ export default function ExhibitionModel({
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
         const name = (mesh.name || "").toLowerCase();
-        const matName = (
-          mesh.material ? (mesh.material as THREE.Material).name || "" : ""
-        ).toLowerCase();
 
-        // Detect projector screen / whiteboard display mesh
-        const isScreen =
-          name.includes("screen") ||
-          name.includes("display") ||
-          name.includes("board") ||
-          name.includes("canvas") ||
-          name.includes("picture") ||
-          matName.includes("screen") ||
-          matName.includes("display");
-
-        const isBackWall =
-          name.includes("back") ||
-          name.includes("rear") ||
-          name.includes("wall_back");
-
-        if (isScreen) {
-          // Projector screen display self-illuminated & shadow-free
-          mesh.castShadow = false;
-          mesh.receiveShadow = false;
-        } else {
-          mesh.castShadow = true;
-          mesh.receiveShadow = true;
-        }
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
 
         if (mesh.material) {
-          const originalMat = Array.isArray(mesh.material)
-            ? mesh.material[0]
-            : mesh.material;
+          if (Array.isArray(mesh.material)) {
+            // Traverse array of materials (Cylinder.008 contains 7 primitives)
+            mesh.material = mesh.material.map((origMat, idx) => {
+              const mat = (origMat as THREE.MeshStandardMaterial).clone();
+              const matName = (mat.name || "").toLowerCase();
 
-          // Create a cloned material instance for this GLTF mesh
-          const mat = originalMat.clone() as THREE.MeshStandardMaterial;
+              // Material index 2 (named "Material") is the White Outer Frame / Bezel Surface
+              const isScreenMat =
+                idx === 2 ||
+                matName === "material" ||
+                matName.includes("screen") ||
+                matName.includes("display") ||
+                matName.includes("board");
 
-          if (isScreen) {
-            // Projector screen display surface: bright, self-lit, no shadow
-            mat.envMapIntensity = 1.3;
-            mat.roughness = 0.05;
-            mat.metalness = 0.0;
-            mat.emissive = new THREE.Color("#ffffff");
-            mat.emissiveIntensity = 0.38;
-          } else if (isBackWall) {
-            // Deep dark raw black matte finish behind the whiteboard
-            mat.color = new THREE.Color("#050505");
-            mat.roughness = 0.95;
-            mat.envMapIntensity = 0.2;
+              if (isScreenMat) {
+                // Bright clean white outer frame / bezel matching sample image
+                mat.color = new THREE.Color("#ffffff");
+                mat.emissive = new THREE.Color("#ffffff");
+                mat.emissiveIntensity = 0.38;
+                mat.roughness = 0.05;
+                mat.metalness = 0.0;
+                mat.envMapIntensity = 1.3;
+                mat.needsUpdate = true;
+              } else if (
+                matName.includes("wall") ||
+                matName.includes("side") ||
+                name.includes("wall")
+              ) {
+                mat.map = beamTexture;
+                mat.emissiveMap = beamTexture;
+                mat.emissive = new THREE.Color("#ffffff");
+                mat.emissiveIntensity = 0.75;
+                mat.needsUpdate = true;
+              } else if (
+                matName.includes("emission") ||
+                matName.includes("emissive") ||
+                matName.includes("led") ||
+                (mat.emissive && mat.emissive.getHex() > 0)
+              ) {
+                mat.emissive = new THREE.Color("#ffffff");
+                mat.emissiveIntensity = 5.0;
+                mat.needsUpdate = true;
+              }
+
+              return mat;
+            });
           } else {
-            mat.envMapIntensity = 0.55;
-            mat.roughness = Math.max(0.2, mat.roughness ?? 0.5);
-          }
+            const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
+            const matName = (mat.name || "").toLowerCase();
 
-          // Apply light beam texture map directly to side wall meshes
-          if (
-            name.includes("wall") ||
-            name.includes("side") ||
-            name.includes("left") ||
-            name.includes("right")
-          ) {
-            mat.map = beamTexture;
-            mat.emissiveMap = beamTexture;
-            mat.emissive = new THREE.Color("#ffffff");
-            mat.emissiveIntensity = 0.75;
-          }
+            if (
+              matName === "material" ||
+              matName.includes("screen") ||
+              matName.includes("display") ||
+              matName.includes("board") ||
+              name.includes("screen") ||
+              name.includes("display")
+            ) {
+              mat.color = new THREE.Color("#ffffff");
+              mat.emissive = new THREE.Color("#ffffff");
+              mat.emissiveIntensity = 0.38;
+              mat.roughness = 0.05;
+              mat.metalness = 0.0;
+              mat.envMapIntensity = 1.3;
+              mat.needsUpdate = true;
+            }
 
-          // Enhance emissive glow on floor edge light strips
-          if (
-            name.includes("light") ||
-            name.includes("strip") ||
-            name.includes("emissive") ||
-            name.includes("led") ||
-            (mat.emissive && mat.emissive.getHex() > 0)
-          ) {
-            mat.emissive = new THREE.Color("#ffffff");
-            mat.emissiveIntensity = 5.0;
+            mesh.material = mat;
           }
-
-          mat.needsUpdate = true;
-          mesh.material = mat;
         }
       }
     });
@@ -248,6 +301,74 @@ export default function ExhibitionModel({
         </mesh>
       )}
 
+      {/* ── Solid Black Opaque Backing Panel (Blocks 100% background transparency) ── */}
+      <mesh position={[0.0037, 0.2529, -0.680]}>
+        <planeGeometry args={[0.735, 0.390]} />
+        <meshBasicMaterial color="#050505" depthWrite={true} />
+      </mesh>
+
+      {/* ── Previous Base Project Display Surface (for GSAP cross-fade) ── */}
+      {transitionProgress < 1 && (
+        <mesh position={[0.0037, 0.2529, -0.676]}>
+          <planeGeometry args={[0.725, 0.382]} />
+          <meshBasicMaterial
+            map={projectTextures[prevProjectIndex.current]}
+            transparent={false}
+            depthWrite={true}
+            depthTest={true}
+            toneMapped={false}
+          />
+        </mesh>
+      )}
+
+      {/* ── Active HD Display Screen Surface inside White Outer Bezel Frame ── */}
+      <mesh
+        position={[0.0037, 0.2529, -0.675]}
+        onPointerDown={(e) => {
+          e.stopPropagation();
+          pointerDownX.current = e.clientX;
+        }}
+        onPointerUp={(e) => {
+          e.stopPropagation();
+          if (pointerDownX.current !== null) {
+            const diffX = e.clientX - pointerDownX.current;
+            if (Math.abs(diffX) > 25) {
+              if (diffX < 0) {
+                handleNext();
+              } else {
+                handlePrev();
+              }
+            } else {
+              handleNext();
+            }
+            pointerDownX.current = null;
+          }
+        }}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          onScreenHoverChange?.(true);
+        }}
+        onPointerMove={(e) => {
+          e.stopPropagation();
+          onScreenHoverChange?.(true);
+        }}
+        onPointerOut={(e) => {
+          e.stopPropagation();
+          pointerDownX.current = null;
+          onScreenHoverChange?.(false);
+        }}
+      >
+        <planeGeometry args={[0.725, 0.382]} />
+        <meshBasicMaterial
+          map={projectTextures[activeProjectIndex]}
+          transparent={transitionProgress < 1}
+          opacity={transitionProgress}
+          depthWrite={true}
+          depthTest={true}
+          toneMapped={false}
+        />
+      </mesh>
+
       {/* ── Left Inner Wall Light Beam Image (beam_linear_1024x2048.png) ─ */}
       <mesh position={[-2.8, 2.5, -1.5]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[14, 7]} />
@@ -281,3 +402,6 @@ export default function ExhibitionModel({
 }
 
 useGLTF.preload("/model/final-scene.glb");
+useTexture.preload("/images/beam_linear_1024x2048.png");
+useTexture.preload("/projects/easyfile.png");
+useTexture.preload("/projects/atlash.ai.png");
