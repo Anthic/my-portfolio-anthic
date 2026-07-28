@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import ExhibitionCanvas from "./ExhibitionCanvas";
 
@@ -123,7 +124,7 @@ export default function ExhibitionSection({ trigger = true }: ExhibitionSectionP
           </h2>
         </div>
 
-        {/* ── OVERLAY 2: "[ VIEW CASE ]" Prompt (Image 4 & 5 reference) ─── */}
+        {/* ── OVERLAY 2: "MORE PROJECTS" Button ─── */}
         <div
           className="absolute bottom-20 left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto transition-all duration-300 z-20"
           style={{
@@ -131,16 +132,12 @@ export default function ExhibitionSection({ trigger = true }: ExhibitionSectionP
             transform: `translate(-50%, ${Math.max(0, (1 - buttonOpacity) * 20)}px)`,
           }}
         >
-          <button
-            type="button"
-            className="px-6 py-2.5 rounded-full border border-white/20 bg-black/60 backdrop-blur-md text-white text-xs md:text-sm font-mono tracking-widest hover:border-white/60 hover:bg-white/10 transition-all duration-300 cursor-pointer shadow-2xl active:scale-95"
-            onClick={() => {
-              const el = document.getElementById("projects-gallery");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
-            }}
+          <Link
+            href="/projects"
+            className="group flex items-center justify-center rounded-full bg-[#607456] hover:bg-[#4f6146] px-6 py-3 text-xs md:text-sm font-semibold uppercase tracking-[0.14em] text-[#F6F0F0] transition-all duration-300 hover:shadow-[0_0_20px_rgba(96,116,86,0.4)] active:scale-95 cursor-pointer shadow-2xl"
           >
-            [ VIEW CASE ]
-          </button>
+            MORE PROJECTS
+          </Link>
         </div>
       </div>
     </div>

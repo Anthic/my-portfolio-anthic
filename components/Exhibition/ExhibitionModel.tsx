@@ -16,8 +16,9 @@ type ExhibitionModelProps = {
 };
 
 const PROJECT_IMAGES = [
-  "/projects/easyfile.png",
+  "/projects/easyfile-magnesifant.png",
   "/projects/atlash.ai.png",
+  "/projects/sane-church.png",
 ];
 
 export default function ExhibitionModel({
@@ -403,5 +404,6 @@ export default function ExhibitionModel({
 
 useGLTF.preload("/model/final-scene.glb");
 useTexture.preload("/images/beam_linear_1024x2048.png");
-useTexture.preload("/projects/easyfile.png");
+useTexture.preload("/projects/easyfile-magnesifant.png");
 useTexture.preload("/projects/atlash.ai.png");
+useTexture.preload("/projects/sane-church.png");
