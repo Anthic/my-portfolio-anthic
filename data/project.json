@@ -30,25 +30,114 @@
         "Supporting deployment and production-ready features"
       ],
       "techStack": {
-        "frontend": ["React 19", "TypeScript", "Vite 7", "Tailwind CSS 4", "Redux Toolkit", "React Router 7", "Axios", "GSAP", "Lenis Smooth Scroll", "React Datepicker", "Lucide Icons", "Sonner Notifications"],
-        "backend": ["Node.js", "Express.js", "TypeScript", "Prisma ORM", "PostgreSQL / MySQL", "JWT Authentication", "Passport OAuth (Google & Facebook)", "Stripe", "PayPal Server SDK", "AWS S3", "Multer", "Redis", "BullMQ", "Node Cron", "Socket.io", "Nodemailer", "SendGrid", "PDFKit", "Zod Validation"]
+        "frontend": [
+          "React 19",
+          "TypeScript",
+          "Vite 7",
+          "Tailwind CSS 4",
+          "Redux Toolkit",
+          "React Router 7",
+          "Axios",
+          "GSAP",
+          "Lenis Smooth Scroll",
+          "React Datepicker",
+          "Lucide Icons",
+          "Sonner Notifications"
+        ],
+        "backend": [
+          "Node.js",
+          "Express.js",
+          "TypeScript",
+          "Prisma ORM",
+          "PostgreSQL / MySQL",
+          "JWT Authentication",
+          "Passport OAuth (Google & Facebook)",
+          "Stripe",
+          "PayPal Server SDK",
+          "AWS S3",
+          "Multer",
+          "Redis",
+          "BullMQ",
+          "Node Cron",
+          "Socket.io",
+          "Nodemailer",
+          "SendGrid",
+          "PDFKit",
+          "Zod Validation"
+        ]
       },
       "keyFeatures": [
-        {"name": "Multi-Step Tax Filing System", "description": "Guided workflow: Personal Information, Business Information, Income & Expenses, Tax Summary, Payment & Submission — with progress saved throughout."},
-        {"name": "Automated Tax Calculation", "description": "System auto-generates tax summaries and filing calculations to reduce manual errors."},
-        {"name": "User Dashboard", "description": "Track filing progress, view submissions, manage profile, monitor payments, check tax status, continue incomplete filings."},
-        {"name": "Admin Dashboard", "description": "Manage users, review submissions, generate reports, monitor activity, configure settings."},
-        {"name": "HMRC Integration", "description": "Direct integration with HMRC APIs for secure tax data sync and submission."},
-        {"name": "Payment & Subscription", "description": "Stripe and PayPal integration for subscription plans and filing fees."},
-        {"name": "Real-Time Notifications", "description": "Socket.io powers instant updates on filings, payments, and admin actions."},
-        {"name": "Background Processing", "description": "BullMQ + Redis handle async tasks like email delivery, document generation, and scheduled jobs."}
+        {
+          "name": "Multi-Step Tax Filing System",
+          "description": "Guided workflow: Personal Information, Business Information, Income & Expenses, Tax Summary, Payment & Submission — with progress saved throughout."
+        },
+        {
+          "name": "Automated Tax Calculation",
+          "description": "System auto-generates tax summaries and filing calculations to reduce manual errors."
+        },
+        {
+          "name": "User Dashboard",
+          "description": "Track filing progress, view submissions, manage profile, monitor payments, check tax status, continue incomplete filings."
+        },
+        {
+          "name": "Admin Dashboard",
+          "description": "Manage users, review submissions, generate reports, monitor activity, configure settings."
+        },
+        {
+          "name": "HMRC Integration",
+          "description": "Direct integration with HMRC APIs for secure tax data sync and submission."
+        },
+        {
+          "name": "Payment & Subscription",
+          "description": "Stripe and PayPal integration for subscription plans and filing fees."
+        },
+        {
+          "name": "Real-Time Notifications",
+          "description": "Socket.io powers instant updates on filings, payments, and admin actions."
+        },
+        {
+          "name": "Background Processing",
+          "description": "BullMQ + Redis handle async tasks like email delivery, document generation, and scheduled jobs."
+        }
       ],
       "architecture": {
-        "frontendFlow": ["User enters info via multi-step form", "Redux Toolkit manages state", "Axios communicates with backend APIs", "React Router handles navigation", "Lazy loading improves performance"],
-        "backendFlow": ["Express receives requests", "Zod validates payloads", "Controllers delegate to service layers", "Prisma interacts with the database", "JWT protects secured endpoints", "Background jobs process async tasks"]
+        "frontendFlow": [
+          "User enters info via multi-step form",
+          "Redux Toolkit manages state",
+          "Axios communicates with backend APIs",
+          "React Router handles navigation",
+          "Lazy loading improves performance"
+        ],
+        "backendFlow": [
+          "Express receives requests",
+          "Zod validates payloads",
+          "Controllers delegate to service layers",
+          "Prisma interacts with the database",
+          "JWT protects secured endpoints",
+          "Background jobs process async tasks"
+        ]
       },
-      "security": ["JWT Authentication", "HttpOnly Cookies", "Google OAuth", "Facebook OAuth", "Input Validation (Zod)", "Secure File Uploads", "Protected API Routes", "Role-Based Access Control", "Secure Payment Processing"],
-      "performanceOptimizations": ["Lazy-loaded routes", "Efficient Redux state management", "Background job queues", "Optimized API architecture", "Smooth scrolling (Lenis)", "GSAP UI animations", "Modular backend services", "Database optimization with Prisma"],
+      "security": [
+        "JWT Authentication",
+        "HttpOnly Cookies",
+        "Google OAuth",
+        "Facebook OAuth",
+        "Input Validation (Zod)",
+        "Secure File Uploads",
+        "Protected API Routes",
+        "Role-Based Access Control",
+        "Secure Payment Processing"
+      ],
+      "performanceOptimizations": [
+        "Lazy-loaded routes",
+        "Efficient Redux state management",
+        "Background job queues",
+        "Optimized API architecture",
+        "Smooth scrolling (Lenis)",
+        "GSAP UI animations",
+        "Modular backend services",
+        "Database optimization with Prisma"
+      ],
       "outcome": "A secure, high-performance, production-ready tax management solution integrating HMRC, Stripe, PayPal, AWS S3, Redis, and BullMQ — transforming a complex tax filing process into a streamlined digital experience."
     },
     {
@@ -76,36 +165,99 @@
         "Collaborating with backend APIs and authentication systems"
       ],
       "techStack": {
-        "frontend": ["Next.js 14 (App Router)", "React 18", "TypeScript", "Tailwind CSS", "Radix UI", "Framer Motion", "Redux Toolkit"],
+        "frontend": [
+          "Next.js 14 (App Router)",
+          "React 18",
+          "TypeScript",
+          "Tailwind CSS",
+          "Radix UI",
+          "Framer Motion",
+          "Redux Toolkit"
+        ],
         "authSecurity": ["NextAuth.js", "JWT Authentication", "bcryptjs"],
         "database": ["MongoDB", "Mongoose"],
         "i18n": ["Next-Intl", "Google Translate Provider"],
-        "integrations": ["Zoom Meeting SDK", "Custom Video Player", "Multimedia Streaming"]
+        "integrations": [
+          "Zoom Meeting SDK",
+          "Custom Video Player",
+          "Multimedia Streaming"
+        ]
       },
       "keyFeatures": [
-        {"name": "Embedded Zoom Meeting Experience", "description": "Members join live meetings, prayer sessions, Bible studies, and events directly in-browser via Zoom Meeting SDK."},
-        {"name": "Community Management", "description": "Community Groups, Leadership Management, Member Profiles, Daily Notes, Bible Study Resources, Accountability Programs, Private Confession System."},
-        {"name": "Multimedia Content Platform", "description": "Video Sermons, Podcast Episodes, Educational Resources, Community Updates, Featured Media."},
-        {"name": "Premium User Experience", "description": "Scroll-triggered animations, interactive hover effects, animated navigation, testimonial sliders, marquee sections."},
-        {"name": "Multi-Language Support", "description": "Eight languages: English, Spanish, French, German, Russian, Chinese, Vietnamese, Hebrew via Next-Intl."}
+        {
+          "name": "Embedded Zoom Meeting Experience",
+          "description": "Members join live meetings, prayer sessions, Bible studies, and events directly in-browser via Zoom Meeting SDK."
+        },
+        {
+          "name": "Community Management",
+          "description": "Community Groups, Leadership Management, Member Profiles, Daily Notes, Bible Study Resources, Accountability Programs, Private Confession System."
+        },
+        {
+          "name": "Multimedia Content Platform",
+          "description": "Video Sermons, Podcast Episodes, Educational Resources, Community Updates, Featured Media."
+        },
+        {
+          "name": "Premium User Experience",
+          "description": "Scroll-triggered animations, interactive hover effects, animated navigation, testimonial sliders, marquee sections."
+        },
+        {
+          "name": "Multi-Language Support",
+          "description": "Eight languages: English, Spanish, French, German, Russian, Chinese, Vietnamese, Hebrew via Next-Intl."
+        }
       ],
       "challengesAndSolutions": [
-        {"problem": "Zoom SDK Error 3009 due to cached sessions", "solution": "Cleared Zoom-related localStorage/sessionStorage on unmount, generated unique participant names, reset sessions before init."},
-        {"problem": "Global localization without hurting SEO/performance", "solution": "Next-Intl with dynamic locale routing + Google Translate Provider while maintaining static optimization."},
-        {"problem": "Complex state across auth, media, i18n, and community features", "solution": "Centralized state with Redux Toolkit for predictability and maintainability."},
-        {"problem": "Secure authentication for sensitive community data", "solution": "NextAuth.js with JWT and bcrypt password hashing."}
+        {
+          "problem": "Zoom SDK Error 3009 due to cached sessions",
+          "solution": "Cleared Zoom-related localStorage/sessionStorage on unmount, generated unique participant names, reset sessions before init."
+        },
+        {
+          "problem": "Global localization without hurting SEO/performance",
+          "solution": "Next-Intl with dynamic locale routing + Google Translate Provider while maintaining static optimization."
+        },
+        {
+          "problem": "Complex state across auth, media, i18n, and community features",
+          "solution": "Centralized state with Redux Toolkit for predictability and maintainability."
+        },
+        {
+          "problem": "Secure authentication for sensitive community data",
+          "solution": "NextAuth.js with JWT and bcrypt password hashing."
+        }
       ],
       "architecture": {
-        "flow": ["Users authenticate via NextAuth", "Global state managed via Redux Toolkit", "Next.js App Router handles routing/SSR", "API requests hit backend services", "MongoDB stores data", "Zoom Meeting SDK enables live participation", "Next-Intl serves localized content"]
+        "flow": [
+          "Users authenticate via NextAuth",
+          "Global state managed via Redux Toolkit",
+          "Next.js App Router handles routing/SSR",
+          "API requests hit backend services",
+          "MongoDB stores data",
+          "Zoom Meeting SDK enables live participation",
+          "Next-Intl serves localized content"
+        ]
       },
-      "security": ["JWT Authentication", "NextAuth.js session management", "bcrypt password hashing", "Protected application routes", "Secure API communication", "Role-based access control", "Secure handling of user-generated content"],
-      "performanceOptimizations": ["Server-side rendering (Next.js)", "Route-based code splitting", "Lazy-loaded components", "Optimized image/video delivery", "Efficient Redux updates", "Memoized components", "Responsive media loading"],
+      "security": [
+        "JWT Authentication",
+        "NextAuth.js session management",
+        "bcrypt password hashing",
+        "Protected application routes",
+        "Secure API communication",
+        "Role-based access control",
+        "Secure handling of user-generated content"
+      ],
+      "performanceOptimizations": [
+        "Server-side rendering (Next.js)",
+        "Route-based code splitting",
+        "Lazy-loaded components",
+        "Optimized image/video delivery",
+        "Efficient Redux updates",
+        "Memoized components",
+        "Responsive media loading"
+      ],
       "outcome": "A modern digital ecosystem connecting members through immersive UX, multilingual accessibility, and seamless virtual collaboration — enterprise-level, scalable, and secure."
     },
     {
       "id": 3,
       "slug": "greenfields-hairapetyan",
-      "thumbnail": null,
+      "thumbnail": "/projects/greenfields-hairapetyan.png",
       "title": "Greenfields (Hairapetyan)",
       "category": "E-Commerce & Delivery Platform",
       "tagline": "Dispensary e-commerce, delivery, loyalty & membership platform",
@@ -127,40 +279,138 @@
         "Optimizing performance and architecture"
       ],
       "architectureApps": {
-        "backendAPI": {"description": "Central business layer for auth, inventory, orders, payments, loyalty, and real-time comms.", "tech": ["Node.js", "Express.js", "TypeScript", "Prisma ORM", "PostgreSQL", "Socket.io", "Firebase Admin"]},
-        "customerStorefront": {"description": "Public shopping experience: product discovery, accounts, checkout.", "tech": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "GSAP", "Lenis Smooth Scroll"]},
-        "userDashboard": {"description": "Post-purchase management: orders, memberships, rewards, invoices.", "tech": ["Next.js 15", "Redux Toolkit", "Redux Persist", "React Hook Form", "Zod", "Google Maps"]}
+        "backendAPI": {
+          "description": "Central business layer for auth, inventory, orders, payments, loyalty, and real-time comms.",
+          "tech": [
+            "Node.js",
+            "Express.js",
+            "TypeScript",
+            "Prisma ORM",
+            "PostgreSQL",
+            "Socket.io",
+            "Firebase Admin"
+          ]
+        },
+        "customerStorefront": {
+          "description": "Public shopping experience: product discovery, accounts, checkout.",
+          "tech": [
+            "Next.js 16",
+            "React 19",
+            "TypeScript",
+            "Tailwind CSS",
+            "GSAP",
+            "Lenis Smooth Scroll"
+          ]
+        },
+        "userDashboard": {
+          "description": "Post-purchase management: orders, memberships, rewards, invoices.",
+          "tech": [
+            "Next.js 15",
+            "Redux Toolkit",
+            "Redux Persist",
+            "React Hook Form",
+            "Zod",
+            "Google Maps"
+          ]
+        }
       },
       "techStack": {
-        "frontend": ["Next.js 15 & 16", "React 19", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion", "Lenis", "Redux Toolkit", "React Context"],
+        "frontend": [
+          "Next.js 15 & 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "GSAP",
+          "Framer Motion",
+          "Lenis",
+          "Redux Toolkit",
+          "React Context"
+        ],
         "backend": ["Node.js", "Express.js", "TypeScript", "Socket.io"],
         "database": ["PostgreSQL", "Prisma ORM"],
         "auth": ["JWT", "NextAuth", "bcrypt"],
-        "integrations": ["Stripe", "PayPal", "Firebase Cloud Messaging", "AWS S3", "SendGrid", "Nodemailer"],
+        "integrations": [
+          "Stripe",
+          "PayPal",
+          "Firebase Cloud Messaging",
+          "AWS S3",
+          "SendGrid",
+          "Nodemailer"
+        ],
         "validation": ["React Hook Form", "Zod"]
       },
       "keyFeatures": [
-        {"name": "Advanced Product Catalog", "description": "Flavor variations, THC%, CBD%, strain classification (Sativa/Indica/Hybrid), categories, inventory, pricing variations."},
-        {"name": "Real-Time Delivery Management", "description": "Driver assignment, route management, delivery milestones (Pending → Picked Up → In Transit → Delivered) via Socket.io + FCM."},
-        {"name": "Loyalty & Membership System", "description": "Reward points from purchases/referrals/birthdays; membership tiers: Basic, Gold, Platinum, VIP."},
-        {"name": "Secure Payment Processing", "description": "Stripe & PayPal for checkout, verification, invoicing, refunds, subscriptions."},
-        {"name": "Order Management", "description": "Live tracking, order history, PDF invoice downloads, payment status."},
-        {"name": "Interactive Reviews", "description": "Write, rate, like/dislike product reviews."}
+        {
+          "name": "Advanced Product Catalog",
+          "description": "Flavor variations, THC%, CBD%, strain classification (Sativa/Indica/Hybrid), categories, inventory, pricing variations."
+        },
+        {
+          "name": "Real-Time Delivery Management",
+          "description": "Driver assignment, route management, delivery milestones (Pending → Picked Up → In Transit → Delivered) via Socket.io + FCM."
+        },
+        {
+          "name": "Loyalty & Membership System",
+          "description": "Reward points from purchases/referrals/birthdays; membership tiers: Basic, Gold, Platinum, VIP."
+        },
+        {
+          "name": "Secure Payment Processing",
+          "description": "Stripe & PayPal for checkout, verification, invoicing, refunds, subscriptions."
+        },
+        {
+          "name": "Order Management",
+          "description": "Live tracking, order history, PDF invoice downloads, payment status."
+        },
+        {
+          "name": "Interactive Reviews",
+          "description": "Write, rate, like/dislike product reviews."
+        }
       ],
       "challengesAndSolutions": [
-        {"problem": "Complex cannabis product metadata", "solution": "Highly normalized PostgreSQL schema via Prisma supporting variants, flavors, THC/CBD, strain classification."},
-        {"problem": "Real-time delivery tracking expectations", "solution": "Socket.io for instant updates + Firebase Cloud Messaging for push notifications."},
-        {"problem": "Customer retention beyond simple discounts", "solution": "Loyalty ecosystem: reward points, referrals, birthday bonuses, tiered memberships."},
-        {"problem": "Maintainability at scale", "solution": "Separated into three specialized apps: Backend API, Customer Storefront, User Dashboard."}
+        {
+          "problem": "Complex cannabis product metadata",
+          "solution": "Highly normalized PostgreSQL schema via Prisma supporting variants, flavors, THC/CBD, strain classification."
+        },
+        {
+          "problem": "Real-time delivery tracking expectations",
+          "solution": "Socket.io for instant updates + Firebase Cloud Messaging for push notifications."
+        },
+        {
+          "problem": "Customer retention beyond simple discounts",
+          "solution": "Loyalty ecosystem: reward points, referrals, birthday bonuses, tiered memberships."
+        },
+        {
+          "problem": "Maintainability at scale",
+          "solution": "Separated into three specialized apps: Backend API, Customer Storefront, User Dashboard."
+        }
       ],
-      "security": ["JWT Authentication", "NextAuth session management", "bcrypt password hashing", "Protected API routes", "Secure payment processing", "Role-based authorization", "Zod input validation", "Secure AWS S3 uploads", "Environment-based secret management"],
-      "performanceOptimizations": ["Server-side rendering", "Route-based code splitting", "Lazy-loaded components", "Optimized API communication", "Redux state optimization", "Lenis smooth scrolling", "GSAP animations", "Efficient Prisma queries", "Optimized image/asset loading"],
+      "security": [
+        "JWT Authentication",
+        "NextAuth session management",
+        "bcrypt password hashing",
+        "Protected API routes",
+        "Secure payment processing",
+        "Role-based authorization",
+        "Zod input validation",
+        "Secure AWS S3 uploads",
+        "Environment-based secret management"
+      ],
+      "performanceOptimizations": [
+        "Server-side rendering",
+        "Route-based code splitting",
+        "Lazy-loaded components",
+        "Optimized API communication",
+        "Redux state optimization",
+        "Lenis smooth scrolling",
+        "GSAP animations",
+        "Efficient Prisma queries",
+        "Optimized image/asset loading"
+      ],
       "outcome": "A complete digital commerce ecosystem for the dispensary industry combining a high-performance storefront, scalable backend, and feature-rich dashboard with excellent scalability and maintainability."
     },
     {
       "id": 4,
       "slug": "healthy-home-jkurzweil",
-      "thumbnail": null,
+      "thumbnail": "/projects/healthy-home-jkurzweil.png",
       "title": "Healthy Home (J. Kurzweil Platform)",
       "category": "Property Maintenance & Repair Service Management",
       "tagline": "Property maintenance, technician dispatch & service management platform",
@@ -178,22 +428,106 @@
         "Subscription Services (recurring maintenance billing)"
       ],
       "architectureApps": {
-        "userFrontend": {"description": "Performance/SEO-focused homeowner-facing app.", "tech": ["Next.js 14 (App Router)", "Redux Toolkit + redux-persist", "Tailwind CSS v4", "Framer Motion", "@lottiefiles/dotlottie-react", "Swiper"]},
-        "adminDashboard": {"description": "Admin/technician dispatch portal.", "tech": ["Next.js 14", "React 18", "@tanstack/react-query", "@tanstack/react-table", "Recharts", "shadcn/ui", "lucide-react", "react-hook-form", "Zod"]},
-        "backendServices": {"description": "High-load, real-time API layer.", "tech": ["Node.js", "Express.js", "TypeScript", "Prisma ORM (PostgreSQL)", "Redis", "BullMQ", "@bull-board", "Socket.io", "Firebase Admin", "SendGrid", "Stripe", "PayPal", "AWS S3"]}
+        "userFrontend": {
+          "description": "Performance/SEO-focused homeowner-facing app.",
+          "tech": [
+            "Next.js 14 (App Router)",
+            "Redux Toolkit + redux-persist",
+            "Tailwind CSS v4",
+            "Framer Motion",
+            "@lottiefiles/dotlottie-react",
+            "Swiper"
+          ]
+        },
+        "adminDashboard": {
+          "description": "Admin/technician dispatch portal.",
+          "tech": [
+            "Next.js 14",
+            "React 18",
+            "@tanstack/react-query",
+            "@tanstack/react-table",
+            "Recharts",
+            "shadcn/ui",
+            "lucide-react",
+            "react-hook-form",
+            "Zod"
+          ]
+        },
+        "backendServices": {
+          "description": "High-load, real-time API layer.",
+          "tech": [
+            "Node.js",
+            "Express.js",
+            "TypeScript",
+            "Prisma ORM (PostgreSQL)",
+            "Redis",
+            "BullMQ",
+            "@bull-board",
+            "Socket.io",
+            "Firebase Admin",
+            "SendGrid",
+            "Stripe",
+            "PayPal",
+            "AWS S3"
+          ]
+        }
       },
       "techStack": {
-        "frontendUser": ["Next.js 14", "React 18", "Redux Toolkit", "Tailwind CSS v4", "Framer Motion", "Lottie"],
-        "frontendAdmin": ["Next.js 14", "React 18", "TanStack Query", "TanStack Table", "Recharts", "Shadcn", "Zod"],
-        "backend": ["Node.js", "Express", "Prisma ORM (PostgreSQL)", "TypeScript", "Redis", "BullMQ", "Socket.io"],
-        "integrations": ["Stripe", "PayPal", "AWS S3", "Firebase Admin", "SendGrid"]
+        "frontendUser": [
+          "Next.js 14",
+          "React 18",
+          "Redux Toolkit",
+          "Tailwind CSS v4",
+          "Framer Motion",
+          "Lottie"
+        ],
+        "frontendAdmin": [
+          "Next.js 14",
+          "React 18",
+          "TanStack Query",
+          "TanStack Table",
+          "Recharts",
+          "Shadcn",
+          "Zod"
+        ],
+        "backend": [
+          "Node.js",
+          "Express",
+          "Prisma ORM (PostgreSQL)",
+          "TypeScript",
+          "Redis",
+          "BullMQ",
+          "Socket.io"
+        ],
+        "integrations": [
+          "Stripe",
+          "PayPal",
+          "AWS S3",
+          "Firebase Admin",
+          "SendGrid"
+        ]
       },
       "keyFeatures": [
-        {"name": "Scalable Architecture", "description": "Independent scaling of user frontend and admin dashboard based on traffic patterns."},
-        {"name": "Streamlined Service Workflow", "description": "Automated flow from emergency request to technician dispatch, reducing response times."},
-        {"name": "Reliable Async Processing", "description": "Redis + BullMQ keep heavy tasks off the main event loop for fast API responses."},
-        {"name": "Premium User Experience", "description": "SSR + Redux persistence + animations for an app-like web feel."},
-        {"name": "Comprehensive Admin Tooling", "description": "Real-time data tables and charts for platform management."}
+        {
+          "name": "Scalable Architecture",
+          "description": "Independent scaling of user frontend and admin dashboard based on traffic patterns."
+        },
+        {
+          "name": "Streamlined Service Workflow",
+          "description": "Automated flow from emergency request to technician dispatch, reducing response times."
+        },
+        {
+          "name": "Reliable Async Processing",
+          "description": "Redis + BullMQ keep heavy tasks off the main event loop for fast API responses."
+        },
+        {
+          "name": "Premium User Experience",
+          "description": "SSR + Redux persistence + animations for an app-like web feel."
+        },
+        {
+          "name": "Comprehensive Admin Tooling",
+          "description": "Real-time data tables and charts for platform management."
+        }
       ],
       "outcome": "A scalable, decoupled ecosystem streamlining property maintenance dispatch with reliable async processing, real-time updates, and a premium experience for both homeowners and admins."
     },
@@ -226,36 +560,146 @@
         "Optimizing AI pipeline performance and scalability"
       ],
       "architectureApps": {
-        "frontend": {"tech": ["Next.js 15", "React 19", "TypeScript", "Zustand", "Tailwind CSS v4", "Framer Motion", "GSAP", "Three.js", "React Hook Form", "Zod"]},
-        "apiGateway": {"description": "Auth, job management, caching, and security layer.", "tech": ["Node.js", "Express.js", "MongoDB", "Mongoose", "Redis", "JWT Authentication", "bcryptjs", "Helmet", "Express Rate Limit", "Mongo Sanitize"]},
-        "aiOrchestrationEngine": {"description": "Executes the autonomous research pipeline.", "tech": ["FastAPI", "LangChain", "LangGraph", "Mistral AI", "Qdrant Cloud", "FastEmbed", "Tavily API", "BeautifulSoup"]}
+        "frontend": {
+          "tech": [
+            "Next.js 15",
+            "React 19",
+            "TypeScript",
+            "Zustand",
+            "Tailwind CSS v4",
+            "Framer Motion",
+            "GSAP",
+            "Three.js",
+            "React Hook Form",
+            "Zod"
+          ]
+        },
+        "apiGateway": {
+          "description": "Auth, job management, caching, and security layer.",
+          "tech": [
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "Mongoose",
+            "Redis",
+            "JWT Authentication",
+            "bcryptjs",
+            "Helmet",
+            "Express Rate Limit",
+            "Mongo Sanitize"
+          ]
+        },
+        "aiOrchestrationEngine": {
+          "description": "Executes the autonomous research pipeline.",
+          "tech": [
+            "FastAPI",
+            "LangChain",
+            "LangGraph",
+            "Mistral AI",
+            "Qdrant Cloud",
+            "FastEmbed",
+            "Tavily API",
+            "BeautifulSoup"
+          ]
+        }
       },
       "multiAgentPipeline": [
-        {"agent": "Planner Agent", "role": "Breaks the research topic into focused questions and optimized search queries."},
-        {"agent": "Searcher Agent", "role": "Performs intelligent web searches via Tavily API for trustworthy sources."},
-        {"agent": "Reader Agent", "role": "Scrapes content, filtering ads/navigation/noise."},
-        {"agent": "Summarizer Agent", "role": "Condenses documents into structured factual summaries."},
-        {"agent": "RAG (Retrieval-Augmented Generation)", "role": "Embeds content via FastEmbed, stores in Qdrant Cloud, retrieves the most relevant context."},
-        {"agent": "Writer Agent", "role": "Uses Mistral Large to synthesize a comprehensive research report."},
-        {"agent": "Fact-Check Agent", "role": "Compares the report against original sources to eliminate hallucinations."},
-        {"agent": "Critic Agent", "role": "Scores report quality; triggers rewrite cycles if below threshold."},
-        {"agent": "Knowledge Graph Generation", "role": "Extracts entities/relationships for a visual concept map."}
+        {
+          "agent": "Planner Agent",
+          "role": "Breaks the research topic into focused questions and optimized search queries."
+        },
+        {
+          "agent": "Searcher Agent",
+          "role": "Performs intelligent web searches via Tavily API for trustworthy sources."
+        },
+        {
+          "agent": "Reader Agent",
+          "role": "Scrapes content, filtering ads/navigation/noise."
+        },
+        {
+          "agent": "Summarizer Agent",
+          "role": "Condenses documents into structured factual summaries."
+        },
+        {
+          "agent": "RAG (Retrieval-Augmented Generation)",
+          "role": "Embeds content via FastEmbed, stores in Qdrant Cloud, retrieves the most relevant context."
+        },
+        {
+          "agent": "Writer Agent",
+          "role": "Uses Mistral Large to synthesize a comprehensive research report."
+        },
+        {
+          "agent": "Fact-Check Agent",
+          "role": "Compares the report against original sources to eliminate hallucinations."
+        },
+        {
+          "agent": "Critic Agent",
+          "role": "Scores report quality; triggers rewrite cycles if below threshold."
+        },
+        {
+          "agent": "Knowledge Graph Generation",
+          "role": "Extracts entities/relationships for a visual concept map."
+        }
       ],
       "techStack": {
-        "frontend": ["Next.js 15", "React 19", "TypeScript", "Zustand", "Tailwind CSS v4", "Framer Motion", "GSAP", "Three.js", "React Hook Form", "Zod"],
+        "frontend": [
+          "Next.js 15",
+          "React 19",
+          "TypeScript",
+          "Zustand",
+          "Tailwind CSS v4",
+          "Framer Motion",
+          "GSAP",
+          "Three.js",
+          "React Hook Form",
+          "Zod"
+        ],
         "backend": ["Node.js", "Express.js", "FastAPI", "Python"],
-        "aiOrchestration": ["LangChain", "LangGraph", "Mistral AI", "Tavily API", "BeautifulSoup"],
+        "aiOrchestration": [
+          "LangChain",
+          "LangGraph",
+          "Mistral AI",
+          "Tavily API",
+          "BeautifulSoup"
+        ],
         "vectorRAG": ["Qdrant Cloud", "FastEmbed"],
         "database": ["MongoDB", "Mongoose", "Redis"],
-        "authSecurity": ["JWT", "bcryptjs", "Helmet", "Express Rate Limit", "Mongo Sanitize"]
+        "authSecurity": [
+          "JWT",
+          "bcryptjs",
+          "Helmet",
+          "Express Rate Limit",
+          "Mongo Sanitize"
+        ]
       },
       "challengesAndSolutions": [
-        {"problem": "High AI processing time (>2 min sequential execution)", "solution": "Parallel async execution (asyncio.gather) cut execution time by ~50%."},
-        {"problem": "Balancing speed vs. research depth", "solution": "Fast Mode (quick summaries) and Deep Research Mode (full verified pipeline)."},
-        {"problem": "Long-running AI jobs timing out over HTTP", "solution": "Async job queue returning a job_id; frontend polls or uses SSE for real-time progress (Planning → Searching → Reading → Writing → Fact Checking → Finalizing)."},
-        {"problem": "Rising API costs from repeated research", "solution": "Redis caching returns instant results for previously researched topics."}
+        {
+          "problem": "High AI processing time (>2 min sequential execution)",
+          "solution": "Parallel async execution (asyncio.gather) cut execution time by ~50%."
+        },
+        {
+          "problem": "Balancing speed vs. research depth",
+          "solution": "Fast Mode (quick summaries) and Deep Research Mode (full verified pipeline)."
+        },
+        {
+          "problem": "Long-running AI jobs timing out over HTTP",
+          "solution": "Async job queue returning a job_id; frontend polls or uses SSE for real-time progress (Planning → Searching → Reading → Writing → Fact Checking → Finalizing)."
+        },
+        {
+          "problem": "Rising API costs from repeated research",
+          "solution": "Redis caching returns instant results for previously researched topics."
+        }
       ],
-      "performanceOptimizations": ["Parallel agent execution", "Asynchronous job queues", "Redis caching", "Semantic vector retrieval", "Context window optimization", "Fast and Deep Research modes", "Background processing", "Scalable microservices architecture"],
+      "performanceOptimizations": [
+        "Parallel agent execution",
+        "Asynchronous job queues",
+        "Redis caching",
+        "Semantic vector retrieval",
+        "Context window optimization",
+        "Fast and Deep Research modes",
+        "Background processing",
+        "Scalable microservices architecture"
+      ],
       "outcome": "A platform that orchestrates specialized AI agents collaborating throughout the research process to deliver accurate, verifiable, comprehensive reports at enterprise scale."
     },
     {
@@ -283,40 +727,130 @@
         "Integrating media storage and payment services"
       ],
       "architectureApps": {
-        "frontend": {"tech": ["Next.js 15", "React 19", "Tailwind CSS", "Redux Toolkit", "Redux Persist", "Framer Motion", "GSAP", "Radix UI"]},
-        "backend": {"tech": ["Node.js", "Express.js", "TypeScript", "Prisma ORM", "PostgreSQL", "Socket.io"]}
+        "frontend": {
+          "tech": [
+            "Next.js 15",
+            "React 19",
+            "Tailwind CSS",
+            "Redux Toolkit",
+            "Redux Persist",
+            "Framer Motion",
+            "GSAP",
+            "Radix UI"
+          ]
+        },
+        "backend": {
+          "tech": [
+            "Node.js",
+            "Express.js",
+            "TypeScript",
+            "Prisma ORM",
+            "PostgreSQL",
+            "Socket.io"
+          ]
+        }
       },
       "techStack": {
-        "frontend": ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Redux Toolkit", "Redux Persist", "Framer Motion", "GSAP", "React Hook Form", "Zod", "Radix UI"],
+        "frontend": [
+          "Next.js 15",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Redux Toolkit",
+          "Redux Persist",
+          "Framer Motion",
+          "GSAP",
+          "React Hook Form",
+          "Zod",
+          "Radix UI"
+        ],
         "backend": ["Node.js", "Express.js", "TypeScript", "Socket.io"],
         "database": ["PostgreSQL", "Prisma ORM"],
         "auth": ["JWT Authentication", "bcryptjs"],
         "mapping": ["Google Maps", "Leaflet"],
-        "media": ["Cloudinary", "AWS SDK", "Multer", "Nodemailer", "Stripe", "Node-cron"]
+        "media": [
+          "Cloudinary",
+          "AWS SDK",
+          "Multer",
+          "Nodemailer",
+          "Stripe",
+          "Node-cron"
+        ]
       },
       "keyFeatures": [
-        {"name": "Luxury Property Listings", "description": "Categories: Buy, Rent, Commercial, Off-Plan, Apartments — with images, specs, amenities, community details, floor plans, FAQs."},
-        {"name": "Advanced Property Search", "description": "Filter by category, location, price, type, amenities, community."},
-        {"name": "Property Inquiry & Visit Scheduling", "description": "Book on-site visits, online consultations, and submit inquiries — auto-stored as leads."},
-        {"name": "Property Submission", "description": "Owners submit property info, images, and contact details for admin review."},
-        {"name": "Interactive Maps", "description": "Google Maps + Leaflet for property locations, landmarks, and community surroundings."},
-        {"name": "Content Management", "description": "Blog management, testimonials, newsletter subscriptions, contact forms."},
-        {"name": "Role-Based Access Control", "description": "Super Admin, Admin, Team Member, User roles with dedicated permissions."}
+        {
+          "name": "Luxury Property Listings",
+          "description": "Categories: Buy, Rent, Commercial, Off-Plan, Apartments — with images, specs, amenities, community details, floor plans, FAQs."
+        },
+        {
+          "name": "Advanced Property Search",
+          "description": "Filter by category, location, price, type, amenities, community."
+        },
+        {
+          "name": "Property Inquiry & Visit Scheduling",
+          "description": "Book on-site visits, online consultations, and submit inquiries — auto-stored as leads."
+        },
+        {
+          "name": "Property Submission",
+          "description": "Owners submit property info, images, and contact details for admin review."
+        },
+        {
+          "name": "Interactive Maps",
+          "description": "Google Maps + Leaflet for property locations, landmarks, and community surroundings."
+        },
+        {
+          "name": "Content Management",
+          "description": "Blog management, testimonials, newsletter subscriptions, contact forms."
+        },
+        {
+          "name": "Role-Based Access Control",
+          "description": "Super Admin, Admin, Team Member, User roles with dedicated permissions."
+        }
       ],
       "challengesAndSolutions": [
-        {"problem": "Interface needing to reflect luxury exclusivity without sacrificing performance", "solution": "Next.js + Tailwind + GSAP + Framer Motion for smooth, elegant, performant animations."},
-        {"problem": "Managing extensive relational property data", "solution": "Flexible PostgreSQL schema via Prisma ORM for scalable, efficient querying."},
-        {"problem": "Efficient lead management", "solution": "Automated inquiry/scheduling workflows organizing leads and communication."},
-        {"problem": "Different access levels per role", "solution": "JWT-based auth with RBAC ensuring authorized-only access."}
+        {
+          "problem": "Interface needing to reflect luxury exclusivity without sacrificing performance",
+          "solution": "Next.js + Tailwind + GSAP + Framer Motion for smooth, elegant, performant animations."
+        },
+        {
+          "problem": "Managing extensive relational property data",
+          "solution": "Flexible PostgreSQL schema via Prisma ORM for scalable, efficient querying."
+        },
+        {
+          "problem": "Efficient lead management",
+          "solution": "Automated inquiry/scheduling workflows organizing leads and communication."
+        },
+        {
+          "problem": "Different access levels per role",
+          "solution": "JWT-based auth with RBAC ensuring authorized-only access."
+        }
       ],
-      "security": ["JWT Authentication", "bcryptjs password hashing", "RBAC", "Secure API authorization", "Zod input validation", "Protected admin routes", "Secure cloud media storage", "Environment-based configuration"],
-      "performanceOptimizations": ["SSR (Next.js)", "Turbopack optimization", "Route-based code splitting", "Lazy-loaded components", "Optimized image delivery", "Efficient Redux state management", "SEO optimization", "Smooth GSAP/Framer Motion animations"],
+      "security": [
+        "JWT Authentication",
+        "bcryptjs password hashing",
+        "RBAC",
+        "Secure API authorization",
+        "Zod input validation",
+        "Protected admin routes",
+        "Secure cloud media storage",
+        "Environment-based configuration"
+      ],
+      "performanceOptimizations": [
+        "SSR (Next.js)",
+        "Turbopack optimization",
+        "Route-based code splitting",
+        "Lazy-loaded components",
+        "Optimized image delivery",
+        "Efficient Redux state management",
+        "SEO optimization",
+        "Smooth GSAP/Framer Motion animations"
+      ],
       "outcome": "A premium, enterprise-ready real estate platform enabling agencies to efficiently manage listings, inquiries, appointments, and operations while delivering an exceptional customer browsing experience."
     },
     {
       "id": 7,
       "slug": "studio-butterfly-support",
-      "thumbnail": null,
+      "thumbnail": "/projects/studio-butterfly-support.png",
       "title": "Studio Butterfly AI Support Agent",
       "category": "AI Customer Support Agent",
       "tagline": "Autonomous AI support agent with RAG, tool calling, and stateful memory (local project)",
@@ -330,14 +864,33 @@
       "techStack": {
         "frontend": ["Next.js (App Router)", "React", "Tailwind CSS"],
         "backend": ["Python", "FastAPI", "uv (package manager)"],
-        "aiDatabase": ["Mistral AI (LLM + Embeddings)", "Qdrant Vector Database"],
-        "architecturePatterns": ["Retrieval-Augmented Generation (RAG)", "Tool Calling", "Stateful Memory"]
+        "aiDatabase": [
+          "Mistral AI (LLM + Embeddings)",
+          "Qdrant Vector Database"
+        ],
+        "architecturePatterns": [
+          "Retrieval-Augmented Generation (RAG)",
+          "Tool Calling",
+          "Stateful Memory"
+        ]
       },
       "keyFeatures": [
-        {"name": "Autonomous Routing", "description": "AI decides whether to give a general response, call a tool, or use RAG based on the user's message."},
-        {"name": "Tool Calling", "description": "Fetches real-time mock data (orders.json, products.json) for order status or product pricing queries."},
-        {"name": "RAG - Document Analysis", "description": "Users upload PDF/Text files; AI extracts context to answer accurately."},
-        {"name": "Stateful Memory", "description": "Remembers the last 10 conversation turns for fluid, multi-turn conversations."}
+        {
+          "name": "Autonomous Routing",
+          "description": "AI decides whether to give a general response, call a tool, or use RAG based on the user's message."
+        },
+        {
+          "name": "Tool Calling",
+          "description": "Fetches real-time mock data (orders.json, products.json) for order status or product pricing queries."
+        },
+        {
+          "name": "RAG - Document Analysis",
+          "description": "Users upload PDF/Text files; AI extracts context to answer accurately."
+        },
+        {
+          "name": "Stateful Memory",
+          "description": "Remembers the last 10 conversation turns for fluid, multi-turn conversations."
+        }
       ],
       "systemWorkflow": [
         "User message + chat history sent to Mistral LLM",
@@ -377,7 +930,7 @@
     {
       "id": 8,
       "slug": "expresur",
-      "thumbnail": null,
+      "thumbnail": "/projects/expresur.png",
       "title": "Expresur (XXMartiz Logistics Platform)",
       "category": "Parcel Forwarding & Logistics",
       "tagline": "International parcel forwarding and warehouse-to-doorstep logistics platform",
@@ -397,19 +950,56 @@
         "Last-Mile Delivery — local couriers complete doorstep delivery"
       ],
       "techStack": {
-        "frontend": ["Next.js 14 (App Router)", "TypeScript", "Tailwind CSS", "shadcn/ui", "Radix UI", "Redux Toolkit", "React Query", "i18next"],
-        "backend": ["Node.js", "Express.js", "MongoDB (Prisma ORM v6)", "JWT + bcrypt", "Socket.io v4"],
+        "frontend": [
+          "Next.js 14 (App Router)",
+          "TypeScript",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "Radix UI",
+          "Redux Toolkit",
+          "React Query",
+          "i18next"
+        ],
+        "backend": [
+          "Node.js",
+          "Express.js",
+          "MongoDB (Prisma ORM v6)",
+          "JWT + bcrypt",
+          "Socket.io v4"
+        ],
         "payments": ["Stripe (PaymentIntents + webhooks)"],
         "storage": ["Cloudinary", "AWS S3"],
-        "logisticsTooling": ["qrcode (QR generation)", "bwip-js (CODE128 barcode generation)"],
+        "logisticsTooling": [
+          "qrcode (QR generation)",
+          "bwip-js (CODE128 barcode generation)"
+        ],
         "scheduling": ["node-cron"]
       },
-      "roleSystem": ["USER", "STORE_DEPARTMENT", "CUSTOMER_SERVICE", "WAREHOUSE_DEPARTMENT", "FINANCE_ADMIN", "ADMIN / SUPER_ADMIN"],
+      "roleSystem": [
+        "USER",
+        "STORE_DEPARTMENT",
+        "CUSTOMER_SERVICE",
+        "WAREHOUSE_DEPARTMENT",
+        "FINANCE_ADMIN",
+        "ADMIN / SUPER_ADMIN"
+      ],
       "keyFeatures": [
-        {"name": "Multi-Tier Role System", "description": "7 distinct privilege levels orchestrating customer, store, warehouse, finance, and admin operations."},
-        {"name": "Inbound Parcel & Consolidation Engine", "description": "Pre-alerts, split & consolidate workflows for cost-effective shipping."},
-        {"name": "Wallet and Payment Flow", "description": "Digital wallet topped up via Stripe; shipping fees and services deducted seamlessly."},
-        {"name": "Internal Labeling & Tracking", "description": "Auto-generated QR codes and barcodes for precise box tracking via handheld scanners."}
+        {
+          "name": "Multi-Tier Role System",
+          "description": "7 distinct privilege levels orchestrating customer, store, warehouse, finance, and admin operations."
+        },
+        {
+          "name": "Inbound Parcel & Consolidation Engine",
+          "description": "Pre-alerts, split & consolidate workflows for cost-effective shipping."
+        },
+        {
+          "name": "Wallet and Payment Flow",
+          "description": "Digital wallet topped up via Stripe; shipping fees and services deducted seamlessly."
+        },
+        {
+          "name": "Internal Labeling & Tracking",
+          "description": "Auto-generated QR codes and barcodes for precise box tracking via handheld scanners."
+        }
       ],
       "businessImpact": [
         "Reduces operational overhead via automated labeling, scanning, and cron-jobs",
@@ -420,11 +1010,11 @@
     },
     {
       "id": 9,
-      "slug": "genai-rag-chatbot",
-      "thumbnail": null,
-      "title": "GenAI-Powered RAG Chatbot Platform",
-      "category": "AI / RAG Platform",
-      "tagline": "Multi-repo Generative AI platform using Retrieval-Augmented Generation",
+      "slug": "ai-career-assistant-rag",
+      "thumbnail": "/projects/ai-career-assistant-rag.png",
+      "title": "AI Career Assistant (RAG + LLM Platform)",
+      "category": "Generative AI / RAG Platform",
+      "tagline": "AI-powered platform for Resume Generation, Job Description Matching, and Interview Preparation",
       "links": {
         "live": "https://gen-ai-frontend-three.vercel.app/",
         "github": {
@@ -434,93 +1024,192 @@
         }
       },
       "role": "Full Stack AI Developer",
-      "overview": "A full-stack Generative AI platform solving LLM outdated-knowledge and hallucination problems via RAG — retrieving relevant documents/data and grounding LLM answers in that context.",
+      "overview": "Built a full-stack AI Career Assistant using Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs). The platform enables users to generate ATS-friendly resumes, optimize CVs based on job descriptions, prepare for interviews with AI-generated questions, and chat with their uploaded career documents using context-aware responses.",
       "targetUsers": [
-        "People working with large document sets (PDFs, notes, manuals)",
-        "Students/researchers querying study material",
-        "Businesses/teams wanting a custom assistant on internal knowledge bases"
+        "Job seekers preparing ATS-friendly resumes",
+        "Students and fresh graduates applying for internships and jobs",
+        "Professionals tailoring CVs to specific job descriptions",
+        "Candidates preparing for technical and HR interviews"
       ],
       "techStack": {
-        "backend": ["Python", "LangChain", "FastAPI/Flask"],
-        "vectorStore": ["FAISS / ChromaDB / Pinecone"],
-        "embeddings": ["OpenAI Embeddings / HuggingFace Sentence Transformers"],
-        "llm": ["OpenAI GPT / Google Gemini / Anthropic Claude (API-based)"],
-        "frontend": ["React.js / Next.js"],
-        "documentLoaders": ["LangChain document loaders (PDF, DOCX, TXT)"]
+        "backend": ["Python", "FastAPI", "LangChain"],
+        "vectorStore": ["FAISS", "ChromaDB", "Pinecone"],
+        "embeddings": [
+          "OpenAI Embeddings",
+          "HuggingFace Sentence Transformers"
+        ],
+        "llm": ["OpenAI GPT", "Google Gemini", "Anthropic Claude"],
+        "frontend": ["Next.js", "React.js", "Tailwind CSS"],
+        "documentLoaders": ["PDF", "DOCX", "TXT"]
       },
       "workflow": [
-        "Document Ingestion: upload → chunk (RecursiveCharacterTextSplitter) → embed → store in vector DB",
-        "Query Processing: user query embedded, relevant chunks retrieved via similarity search",
-        "Generation: retrieved chunks + question sent to LLM as prompt",
-        "Response Delivery: answer returned to frontend, displayed with possible source citations"
+        "Users upload resumes, job descriptions, or career-related documents.",
+        "Documents are parsed, chunked, embedded, and stored in a vector database.",
+        "The system retrieves relevant context using semantic similarity search.",
+        "LLMs generate ATS-friendly resumes, resume improvements, interview questions, and personalized answers using retrieved context.",
+        "Responses are streamed to the frontend with supporting document references."
       ],
       "keyFeatures": [
-        "Document upload and indexing",
-        "Natural language Q&A chat interface",
-        "Context-grounded answers (reduced hallucination)",
-        "Source-based citations",
-        "Independently scalable/maintainable backend & frontend"
+        "ATS-friendly Resume/CV generation",
+        "Resume optimization based on Job Description",
+        "Job Description semantic matching",
+        "AI-powered interview preparation",
+        "Technical and HR interview question generation",
+        "Resume analysis with personalized improvement suggestions",
+        "RAG-based document chat",
+        "Context-aware responses with source citations",
+        "Multi-LLM support",
+        "Scalable frontend and backend architecture"
       ],
       "challengesAndSolutions": [
-        {"problem": "Poor chunking strategy loses context", "solution": "Tuned optimal chunk size and overlap."},
-        {"problem": "Irrelevant retrieval results", "solution": "Similarity threshold and re-ranking."},
-        {"problem": "API latency", "solution": "Caching and async processing."},
-        {"problem": "Handling large documents", "solution": "Batch embedding and background indexing."}
+        {
+          "problem": "Resume recommendations lacked relevance.",
+          "solution": "Used RAG to retrieve job-specific context before LLM generation."
+        },
+        {
+          "problem": "Large resumes and job descriptions increased response time.",
+          "solution": "Implemented chunking, caching, and asynchronous document indexing."
+        },
+        {
+          "problem": "Hallucinated interview answers.",
+          "solution": "Grounded prompts with retrieved resume and job description context."
+        },
+        {
+          "problem": "Poor semantic retrieval.",
+          "solution": "Optimized chunk size, embedding models, and similarity threshold."
+        }
       ],
-      "futureScope": ["Multi-agent architecture (LangGraph)", "Support multiple LLM providers", "Real-time streaming responses", "User authentication and multi-user document management", "Advanced re-ranking and hybrid search"],
-      "outcome": "A modular, production-style GenAI application delivering more accurate and natural document Q&A than traditional keyword search."
+      "futureScope": [
+        "Multi-agent workflow using LangGraph",
+        "AI mock interview with voice support",
+        "Cover letter generation",
+        "Skill gap analysis",
+        "Job recommendation engine",
+        "Multi-user authentication and workspace management",
+        "Hybrid search with advanced re-ranking"
+      ],
+      "outcome": "Developed a production-ready AI Career Assistant that leverages RAG and LLMs to generate ATS-friendly resumes, optimize CVs for specific job descriptions, provide personalized interview preparation, and deliver accurate, context-aware career guidance."
     },
     {
-      "id": 10,
-      "slug": "covid19-tracking-vaccine-prediction",
-      "thumbnail": null,
-      "title": "COVID-19 Tracking & Vaccine Prediction Platform",
-      "category": "Data Platform + Machine Learning",
-      "tagline": "COVID-19 statistics dashboard combined with an ML-based vaccine trend prediction module",
-      "links": {
-        "live": "https://covid19-frontend-ruby.vercel.app/",
-        "github": {
-          "frontend": "https://github.com/Anthic/Covid19-Frontend.git",
-          "backend": "https://github.com/Anthic/Covid19-Backend.git",
-          "ml": "https://github.com/Anthic/covid19-vaccine-prediction.git"
-        }
-      },
-      "role": "Full Stack / ML Developer",
-      "overview": "A full-stack COVID-19 data platform combined with a machine learning prediction module for forecasting vaccine-related trends, giving both a real-time statistics view and forward-looking insights.",
-      "targetUsers": ["General public wanting an easy-to-read dashboard", "Health departments/government bodies planning vaccine distribution", "Researchers/students studying pandemic trends", "Organizations needing forecasts for resource planning"],
-      "techStack": {
-        "backend": ["Node.js/Express or Python (Flask/FastAPI/Django)"],
-        "database": ["MongoDB / PostgreSQL / MySQL"],
-        "frontend": ["React.js / Angular / Vue", "Chart.js / D3.js / Recharts"],
-        "mlModule": ["Python", "pandas", "scikit-learn / TensorFlow"],
-        "dataSources": ["Johns Hopkins", "WHO", "government health APIs"]
-      },
-      "workflow": [
-        "Data Collection & Storage: cases/deaths/recoveries/vaccination data cleaned and stored via backend API",
-        "Visualization: dashboard fetches data and renders charts, graphs, maps, and summary cards",
-        "Vaccine Prediction: ML model trained on historical data forecasts vaccination coverage/demand/risk",
-        "Insight Delivery: predictions shown alongside actual data for trend comparison"
-      ],
-      "keyFeatures": [
-        "Real-time/periodic COVID-19 statistics dashboard",
-        "Case, death, and recovery tracking with visual charts",
-        "Region/country-wise data breakdown",
-        "Vaccine trend prediction using machine learning",
-        "Separate, scalable backend/frontend architecture"
-      ],
-      "challengesAndSolutions": [
-        {"problem": "Inconsistent/missing public data", "solution": "Data cleaning and validation pipeline."},
-        {"problem": "Keeping dashboard data current", "solution": "Scheduled data-fetch jobs / cron tasks."},
-        {"problem": "Model accuracy with limited historical data", "solution": "Feature engineering, cross-validation, multiple algorithms."},
-        {"problem": "Handling large time-series datasets", "solution": "Indexing, aggregation queries, caching."}
-      ],
-      "futureScope": ["Real-time data feed integration", "More prediction targets (hospital load, outbreak risk)", "Improved model accuracy with more features (mobility, demographics, variants)", "User authentication and personalized dashboards", "Mobile-responsive public deployment"],
-      "outcome": "A working full-stack platform giving at-a-glance pandemic statistics plus a predictive layer for forward-looking vaccination trend insight."
+  "id": 10,
+  "slug": "covid19-vaccine-side-effect-prediction",
+  "thumbnail": "/projects/covid19.png",
+  "title": "COVID-19 Vaccine Side Effect Prediction Platform",
+  "category": "Healthcare AI / Machine Learning",
+  "tagline": "Case study platform for predicting COVID-19 vaccine side effects using Machine Learning",
+  "links": {
+    "live": "https://covid19-frontend-ruby.vercel.app/",
+    "github": {
+      "frontend": "https://github.com/Anthic/Covid19-Frontend.git",
+      "backend": "https://github.com/Anthic/Covid19-Backend.git",
+      "ml": "https://github.com/Anthic/covid19-vaccine-prediction.git"
+    }
+  },
+  "role": "Full Stack / Machine Learning Developer",
+  "overview": "Developed a healthcare AI platform that combines COVID-19 information with a machine learning model to predict potential vaccine side effects. Users can enter personal and vaccination-related information to receive a personalized side-effect risk prediction based on a trained ML model.",
+  "targetUsers": [
+    "Individuals planning COVID-19 vaccination",
+    "Healthcare professionals",
+    "Medical researchers and students",
+    "Public health organizations",
+    "Researchers analyzing vaccine side-effect trends"
+  ],
+  "techStack": {
+    "backend": [
+      "Python",
+      "FastAPI / Flask",
+      "Node.js"
+    ],
+    "database": [
+      "MongoDB",
+      "PostgreSQL"
+    ],
+    "frontend": [
+      "React.js",
+      "Next.js",
+      "Tailwind CSS",
+      "Chart.js"
+    ],
+    "mlModule": [
+      "Python",
+      "Pandas",
+      "Scikit-learn",
+      "XGBoost",
+      "Random Forest",
+      "Logistic Regression"
+    ],
+    "dataProcessing": [
+      "NumPy",
+      "Feature Engineering",
+      "Data Preprocessing"
+    ]
+  },
+  "workflow": [
+    "User enters demographic and vaccination-related information.",
+    "The backend validates and preprocesses the submitted data.",
+    "The trained machine learning model predicts the probability of vaccine side effects.",
+    "Prediction results are displayed with risk level and supporting insights.",
+    "Users can compare predictions with historical case study statistics through interactive dashboards."
+  ],
+  "keyFeatures": [
+    "Machine learning-based vaccine side effect prediction",
+    "Interactive COVID-19 case study dashboard",
+    "Personalized risk assessment",
+    "Prediction based on demographic and health information",
+    "Visual analytics and statistical reports",
+    "Multiple ML model comparison",
+    "Responsive web interface",
+    "Separate frontend, backend, and ML architecture"
+  ],
+  "caseStudyDataset": {
+    "source": "Primary survey dataset collected through Google Forms",
+    "participants": "395+ vaccinated participants from Bangladesh",
+    "features": [
+      "Age",
+      "Gender",
+      "Marital Status",
+      "Employment Status",
+      "Region",
+      "Chronic Diseases",
+      "Previous Allergic Conditions",
+      "Vaccine Dose Information",
+      "Side Effect Duration",
+      "Vaccination History"
+    ],
+    "target": "Prediction of COVID-19 vaccine side effects"
+  },
+  "challengesAndSolutions": [
+    {
+      "problem": "Survey dataset contained missing and inconsistent values.",
+      "solution": "Applied preprocessing, data cleaning, and feature engineering."
     },
+    {
+      "problem": "Selecting the most effective prediction model.",
+      "solution": "Compared Logistic Regression, Decision Tree, Random Forest, XGBoost, AdaBoost, CatBoost, KNN, and SVM using cross-validation."
+    },
+    {
+      "problem": "Class imbalance affected prediction quality.",
+      "solution": "Applied feature selection and balanced training strategies."
+    },
+    {
+      "problem": "Presenting prediction results in an understandable way.",
+      "solution": "Built interactive dashboards with charts and personalized risk summaries."
+    }
+  ],
+  "futureScope": [
+    "Integration with hospital information systems",
+    "Support for additional vaccine types",
+    "Real-time prediction using live healthcare datasets",
+    "Explainable AI (SHAP/LIME) for prediction transparency",
+    "Doctor recommendation module",
+    "User authentication and patient history management"
+  ],
+  "outcome": "Built an end-to-end healthcare AI platform that predicts potential COVID-19 vaccine side effects using machine learning models trained on real-world survey data. The platform helps users, researchers, and healthcare professionals better understand vaccine side-effect risks through data-driven insights and interactive visualizations."
+},
     {
       "id": 11,
       "slug": "puropalma",
-      "thumbnail": null,
+      "thumbnail": "/projects/puropalma.png",
       "title": "PuroPalma",
       "category": "Luxury Villa Showcase Website",
       "tagline": "\"Your Private Escape in Palma\" — cinematic single-property villa rental site",
@@ -553,13 +1242,34 @@
         "dataConfig": "property.ts centralizes site name, WhatsApp number, email, map — enabling white-label reuse"
       },
       "keyFeatures": [
-        {"name": "Cinematic Hero Banner", "description": "GSAP timeline fades/slides title, subtitle, and CTA sequentially."},
-        {"name": "Scroll-Triggered Story Section", "description": "Text block and image grid reveal on scroll via ScrollTrigger."},
-        {"name": "Stacking Cards Facilities Section", "description": "Sticky left text column with pinned, scrub-animated stacking cards (desktop, Apple-style depth effect)."},
-        {"name": "Multi-Phase Image Transition Gallery", "description": "A 13-unit master GSAP timeline choreographs yPercent slide/reveal across 10 images in a 1300vh sticky wrapper."},
-        {"name": "Promo Video Section", "description": "Background video fades in and auto-plays on viewport entry."},
-        {"name": "Full-Screen Overlay Navigation", "description": "Dark full-screen overlay with staggered nav-link animation on menu open."},
-        {"name": "Contact & Conversion Features", "description": "Floating pulsing WhatsApp button, contact form with scroll-reveal, embedded Google Map."}
+        {
+          "name": "Cinematic Hero Banner",
+          "description": "GSAP timeline fades/slides title, subtitle, and CTA sequentially."
+        },
+        {
+          "name": "Scroll-Triggered Story Section",
+          "description": "Text block and image grid reveal on scroll via ScrollTrigger."
+        },
+        {
+          "name": "Stacking Cards Facilities Section",
+          "description": "Sticky left text column with pinned, scrub-animated stacking cards (desktop, Apple-style depth effect)."
+        },
+        {
+          "name": "Multi-Phase Image Transition Gallery",
+          "description": "A 13-unit master GSAP timeline choreographs yPercent slide/reveal across 10 images in a 1300vh sticky wrapper."
+        },
+        {
+          "name": "Promo Video Section",
+          "description": "Background video fades in and auto-plays on viewport entry."
+        },
+        {
+          "name": "Full-Screen Overlay Navigation",
+          "description": "Dark full-screen overlay with staggered nav-link animation on menu open."
+        },
+        {
+          "name": "Contact & Conversion Features",
+          "description": "Floating pulsing WhatsApp button, contact form with scroll-reveal, embedded Google Map."
+        }
       ],
       "designLanguage": {
         "colorPalette": "Deep black (#0a0a0a) with gold/champagne accents (#C5A367, #C5A059) and off-white (#F2EBDB)",
@@ -567,17 +1277,29 @@
         "visualStyle": "Full-screen imagery, generous whitespace, uppercase letter-spaced labels, minimal UI chrome"
       },
       "challengesAndSolutions": [
-        {"problem": "Jank risk from multiple simultaneous scroll animations", "solution": "Lenis synced to the GSAP ticker, running a single RAF loop."},
-        {"problem": "Complex multi-image sequencing", "solution": "Centralized master timeline with position-based offsets for clean reverse-scrubbing."},
-        {"problem": "Different layout behavior desktop vs. mobile", "solution": "gsap.matchMedia() to separate responsive animation logic."},
-        {"problem": "Reusability for future properties", "solution": "All brand/contact data isolated into a single property.ts config file."}
+        {
+          "problem": "Jank risk from multiple simultaneous scroll animations",
+          "solution": "Lenis synced to the GSAP ticker, running a single RAF loop."
+        },
+        {
+          "problem": "Complex multi-image sequencing",
+          "solution": "Centralized master timeline with position-based offsets for clean reverse-scrubbing."
+        },
+        {
+          "problem": "Different layout behavior desktop vs. mobile",
+          "solution": "gsap.matchMedia() to separate responsive animation logic."
+        },
+        {
+          "problem": "Reusability for future properties",
+          "solution": "All brand/contact data isolated into a single property.ts config file."
+        }
       ],
       "outcome": "An agency-grade, immersive digital experience for a small hospitality brand — improving conversion potential, brand perception, and providing a commission-free, reusable, config-driven foundation."
     },
     {
       "id": 12,
       "slug": "k72-website-clone",
-      "thumbnail": null,
+      "thumbnail": "/projects/k72-website-clone.png",
       "title": "K72 Website Clone",
       "category": "Creative Agency Portfolio (Front-end Clone)",
       "tagline": "Front-end clone of a Canadian creative agency site — advanced GSAP animation showcase",
@@ -610,12 +1332,30 @@
         "Pages": "Home.jsx, Projects.jsx, Agents.jsx (scroll-pinned team section), Blog.tsx"
       },
       "keyFeatures": [
-        {"name": "\"Stair Wipe\" Page Transitions", "description": "Five vertical black bars stagger-reveal and sweep down over route changes, masking the page swap cinematically."},
-        {"name": "Fullscreen Overlay Navigation", "description": "GSAP timeline expands stair panels then flies in nav links with skew + rotateX + stagger; hover reveals a marquee of project thumbnails."},
-        {"name": "Home Hero with Inline Video", "description": "Uppercase headline with an inline circular video clip mid-sentence plus a full-screen looping background video."},
-        {"name": "Scroll-Revealed Project Grid", "description": "Project rows fade/grow in from collapsed state via a scrubbed GSAP tween with staggered timing."},
-        {"name": "Scroll-Pinned Image Sequence", "description": "Pinned circular image frame swaps src on scroll progress, simulating a frame-by-frame video without actual video."},
-        {"name": "Context-Driven Nav Theming", "description": "NavContext flips nav icon/logo color between white/black based on the current route's background."}
+        {
+          "name": "\"Stair Wipe\" Page Transitions",
+          "description": "Five vertical black bars stagger-reveal and sweep down over route changes, masking the page swap cinematically."
+        },
+        {
+          "name": "Fullscreen Overlay Navigation",
+          "description": "GSAP timeline expands stair panels then flies in nav links with skew + rotateX + stagger; hover reveals a marquee of project thumbnails."
+        },
+        {
+          "name": "Home Hero with Inline Video",
+          "description": "Uppercase headline with an inline circular video clip mid-sentence plus a full-screen looping background video."
+        },
+        {
+          "name": "Scroll-Revealed Project Grid",
+          "description": "Project rows fade/grow in from collapsed state via a scrubbed GSAP tween with staggered timing."
+        },
+        {
+          "name": "Scroll-Pinned Image Sequence",
+          "description": "Pinned circular image frame swaps src on scroll progress, simulating a frame-by-frame video without actual video."
+        },
+        {
+          "name": "Context-Driven Nav Theming",
+          "description": "NavContext flips nav icon/logo color between white/black based on the current route's background."
+        }
       ],
       "designLanguage": {
         "colorPalette": "Black and white base with a bright lime-green accent (#D3FD50)",
@@ -633,34 +1373,79 @@
     {
       "id": 13,
       "slug": "maternal-mental-health-ml",
-      "thumbnail": null,
+      "thumbnail": "/projects/feature_importance_RF.png",
       "title": "Predictive Analytics for Maternal Mental Health Using Machine Learning (BDHS 2022)",
       "category": "Machine Learning / Public Health Research",
       "tagline": "ML-based prediction of depression/anxiety risk factors from the Bangladesh Demographic and Health Survey 2022",
       "links": {
         "live": null,
-        "github": { "project": "https://github.com/Anthic/womanMachineLearning.git" }
+        "github": {
+          "project": "https://github.com/Anthic/womanMachineLearning.git"
+        }
       },
       "role": "Machine Learning Developer / Researcher",
       "overview": "Applies advanced ML techniques to the BDHS 2022 dataset to identify and predict risk factors for depression, anxiety, and distress among women, aiming to build a robust, generalizable model for early screening and targeted intervention.",
       "challenges": [
-        {"name": "Extreme Class Imbalance", "description": "Only 1,026 of 30,078 respondents (3.4%) tested positive for depression — standard models tend to ignore the minority class."},
-        {"name": "Data Leakage Risks", "description": "Initial models hit an unrealistic 100% accuracy, signaling severe data leakage impossible in real-world medical/psychological prediction."}
+        {
+          "name": "Extreme Class Imbalance",
+          "description": "Only 1,026 of 30,078 respondents (3.4%) tested positive for depression — standard models tend to ignore the minority class."
+        },
+        {
+          "name": "Data Leakage Risks",
+          "description": "Initial models hit an unrealistic 100% accuracy, signaling severe data leakage impossible in real-world medical/psychological prediction."
+        }
       ],
       "methodology": {
         "dataLeakagePrevention": "Correlation analysis and single-feature testing identified variables like MTH22 (months since last birth) as perfect separators reflecting survey timing rather than real risk; these were excluded to ensure generalization.",
         "featureSelection": "Combined union of Mutual Information (MI), Chi-Square, and Random Forest importance, applied on the original training data.",
         "classImbalanceHandling": "SMOTE (Synthetic Minority Over-sampling Technique) applied AFTER feature selection (not before) to avoid introducing synthetic bias."
       },
-      "modelsTrained": ["XGBoost", "Random Forest", "Decision Tree", "Logistic Regression", "SVM", "KNN"],
+      "modelsTrained": [
+        "XGBoost",
+        "Random Forest",
+        "Decision Tree",
+        "Logistic Regression",
+        "SVM",
+        "KNN"
+      ],
       "evaluationApproach": "ROC-AUC as the primary metric (due to imbalance) alongside strict monitoring of the train-vs-test accuracy gap to prevent overfitting.",
       "results": {
         "modelPerformanceTable": [
-          {"model": "XGBoost (Best)", "trainAccuracy": "98.27%", "testAccuracy": "96.53%", "overfitGap": "1.74%", "rocAuc": "75.60%"},
-          {"model": "Random Forest", "trainAccuracy": "100.00%", "testAccuracy": "96.53%", "overfitGap": "3.47%", "rocAuc": "73.12%"},
-          {"model": "Decision Tree", "trainAccuracy": "90.91%", "testAccuracy": "93.87%", "overfitGap": "-2.96%", "rocAuc": "72.47%"},
-          {"model": "SVM", "trainAccuracy": "99.25%", "testAccuracy": "96.53%", "overfitGap": "2.72%", "rocAuc": "71.89%"},
-          {"model": "Logistic Regression", "trainAccuracy": "81.09%", "testAccuracy": "78.57%", "overfitGap": "2.52%", "rocAuc": "68.54%"}
+          {
+            "model": "XGBoost (Best)",
+            "trainAccuracy": "98.27%",
+            "testAccuracy": "96.53%",
+            "overfitGap": "1.74%",
+            "rocAuc": "75.60%"
+          },
+          {
+            "model": "Random Forest",
+            "trainAccuracy": "100.00%",
+            "testAccuracy": "96.53%",
+            "overfitGap": "3.47%",
+            "rocAuc": "73.12%"
+          },
+          {
+            "model": "Decision Tree",
+            "trainAccuracy": "90.91%",
+            "testAccuracy": "93.87%",
+            "overfitGap": "-2.96%",
+            "rocAuc": "72.47%"
+          },
+          {
+            "model": "SVM",
+            "trainAccuracy": "99.25%",
+            "testAccuracy": "96.53%",
+            "overfitGap": "2.72%",
+            "rocAuc": "71.89%"
+          },
+          {
+            "model": "Logistic Regression",
+            "trainAccuracy": "81.09%",
+            "testAccuracy": "78.57%",
+            "overfitGap": "2.52%",
+            "rocAuc": "68.54%"
+          }
         ],
         "bestModel": "XGBoost",
         "figures": [
@@ -677,6 +1462,92 @@
         "Establishes a reproducible ML pipeline correctly handling demographic survey data nuances, setting a standard for epidemiological ML studies"
       ],
       "outcome": "A robust, generalizable XGBoost-based predictive model for maternal mental health risk, engineered with careful data-leakage prevention, proper feature selection ordering, and rigorous overfitting checks."
+    }, {
+  "id": 14,
+  "slug": "covid19-vaccine-side-effect-prediction-ml",
+  "thumbnail": "/projects/covid19(ml).png",
+  "title": "COVID-19 Vaccine Side Effect Prediction Using Machine Learning",
+  "category": "Machine Learning / Healthcare Research",
+  "tagline": "ML-based prediction of COVID-19 vaccine side effects using real-world survey data from Bangladesh",
+  "links": {
+    "live": null,
+    "github": {
+      "project": "https://github.com/Anthic/covid19-vaccine-prediction"
     }
+  },
+  "role": "Machine Learning Developer / Researcher",
+  "overview": "Developed a machine learning framework to predict the likelihood of COVID-19 vaccine side effects using demographic, health, and vaccination-related information collected from vaccinated individuals in Bangladesh. The project focuses on early risk assessment and identifying the most influential factors associated with post-vaccination side effects.",
+  "dataset": {
+    "source": "Primary survey dataset collected through Google Forms",
+    "participants": "395 vaccinated participants from Bangladesh",
+    "targetVariable": "COVID-19 Vaccine Side Effect",
+    "features": [
+      "Age",
+      "Gender",
+      "Marital Status",
+      "Employment Status",
+      "Region",
+      "Previous Chronic Conditions",
+      "Previous Allergic Reactions",
+      "Vaccine Dose",
+      "Side Effect Duration",
+      "Vaccination History"
+    ]
+  },
+  "challenges": [
+    {
+      "name": "Real-World Survey Data Quality",
+      "description": "Survey responses contained missing values, inconsistent entries, and categorical variables requiring preprocessing."
+    },
+    {
+      "name": "Feature Selection",
+      "description": "Identifying the most relevant demographic and medical features was essential to improve model performance and reduce overfitting."
+    },
+    {
+      "name": "Model Generalization",
+      "description": "Preventing overfitting while maintaining strong predictive performance across unseen data."
+    }
+  ],
+  "methodology": {
+    "dataPreprocessing": "Handled missing values, encoded categorical variables, normalized numerical features, and prepared data for ML training.",
+    "featureSelection": "Applied Mutual Information, Chi-Square, and Random Forest Feature Importance to identify the most influential predictors.",
+    "modelTraining": "Compared multiple supervised machine learning algorithms using cross-validation and performance metrics.",
+    "evaluation": "Measured Accuracy, Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrix to select the best-performing model."
+  },
+  "modelsTrained": [
+    "Random Forest",
+    "XGBoost",
+    "Decision Tree",
+    "AdaBoost",
+    "CatBoost",
+    "Logistic Regression",
+    "K-Nearest Neighbors (KNN)",
+    "Support Vector Machine (SVM)"
+  ],
+  "evaluationApproach": "Compared multiple ML models using Accuracy, Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrix while monitoring overfitting through train-test performance comparison.",
+  "results": {
+    "bestModel": "Random Forest",
+    "keyFindings": [
+      "Random Forest achieved the highest overall prediction performance.",
+      "Feature selection significantly improved model accuracy.",
+      "Previous allergic reactions, chronic diseases, age, and vaccine dose were among the strongest predictors.",
+      "The trained model demonstrated reliable performance for predicting post-vaccination side effects."
+    ],
+    "figures": [
+      "Random Forest Feature Importance",
+      "Model Performance Comparison",
+      "ROC Curve Comparison",
+      "Confusion Matrix",
+      "Accuracy Comparison Across Models"
+    ]
+  },
+  "impact": [
+    "Supports early identification of individuals at higher risk of vaccine side effects.",
+    "Helps healthcare professionals make data-driven vaccination recommendations.",
+    "Provides a reusable machine learning pipeline for healthcare prediction tasks.",
+    "Demonstrates practical application of predictive analytics in public health research."
+  ],
+  "outcome": "Built a robust machine learning prediction system capable of estimating COVID-19 vaccine side-effect risk from demographic and clinical information, with Random Forest emerging as the best-performing model and providing valuable insights for healthcare decision-making."
+}
   ]
 }
