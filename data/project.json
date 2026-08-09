@@ -254,159 +254,7 @@
       ],
       "outcome": "A modern digital ecosystem connecting members through immersive UX, multilingual accessibility, and seamless virtual collaboration — enterprise-level, scalable, and secure."
     },
-    {
-      "id": 3,
-      "slug": "greenfields-hairapetyan",
-      "thumbnail": "/projects/greenfields-hairapetyan.png",
-      "title": "Greenfields (Hairapetyan)",
-      "category": "E-Commerce & Delivery Platform",
-      "tagline": "Dispensary e-commerce, delivery, loyalty & membership platform",
-      "links": {
-        "live": "http://72.60.114.26:4010/",
-        "github": { "frontend": null, "backend": null, "agent": null }
-      },
-      "role": "Full Stack Developer",
-      "overview": "Hairapetyan is a full-stack, enterprise-grade e-commerce and delivery platform built for the dispensary/cannabis retail industry, combining product management, secure ordering, real-time delivery tracking, loyalty rewards, and membership management.",
-      "challenge": "Build a scalable e-commerce platform for cannabis retail with real-time delivery tracking, customer retention systems, secure payments, and a maintainable, future-proof architecture.",
-      "responsibilities": [
-        "Developing responsive UIs with Next.js",
-        "Building RESTful APIs with Express.js",
-        "Designing scalable database models with Prisma",
-        "Implementing authentication and authorization",
-        "Integrating Stripe and PayPal",
-        "Developing loyalty and membership features",
-        "Implementing real-time order tracking and notifications",
-        "Optimizing performance and architecture"
-      ],
-      "architectureApps": {
-        "backendAPI": {
-          "description": "Central business layer for auth, inventory, orders, payments, loyalty, and real-time comms.",
-          "tech": [
-            "Node.js",
-            "Express.js",
-            "TypeScript",
-            "Prisma ORM",
-            "PostgreSQL",
-            "Socket.io",
-            "Firebase Admin"
-          ]
-        },
-        "customerStorefront": {
-          "description": "Public shopping experience: product discovery, accounts, checkout.",
-          "tech": [
-            "Next.js 16",
-            "React 19",
-            "TypeScript",
-            "Tailwind CSS",
-            "GSAP",
-            "Lenis Smooth Scroll"
-          ]
-        },
-        "userDashboard": {
-          "description": "Post-purchase management: orders, memberships, rewards, invoices.",
-          "tech": [
-            "Next.js 15",
-            "Redux Toolkit",
-            "Redux Persist",
-            "React Hook Form",
-            "Zod",
-            "Google Maps"
-          ]
-        }
-      },
-      "techStack": {
-        "frontend": [
-          "Next.js 15 & 16",
-          "React 19",
-          "TypeScript",
-          "Tailwind CSS",
-          "GSAP",
-          "Framer Motion",
-          "Lenis",
-          "Redux Toolkit",
-          "React Context"
-        ],
-        "backend": ["Node.js", "Express.js", "TypeScript", "Socket.io"],
-        "database": ["PostgreSQL", "Prisma ORM"],
-        "auth": ["JWT", "NextAuth", "bcrypt"],
-        "integrations": [
-          "Stripe",
-          "PayPal",
-          "Firebase Cloud Messaging",
-          "AWS S3",
-          "SendGrid",
-          "Nodemailer"
-        ],
-        "validation": ["React Hook Form", "Zod"]
-      },
-      "keyFeatures": [
-        {
-          "name": "Advanced Product Catalog",
-          "description": "Flavor variations, THC%, CBD%, strain classification (Sativa/Indica/Hybrid), categories, inventory, pricing variations."
-        },
-        {
-          "name": "Real-Time Delivery Management",
-          "description": "Driver assignment, route management, delivery milestones (Pending → Picked Up → In Transit → Delivered) via Socket.io + FCM."
-        },
-        {
-          "name": "Loyalty & Membership System",
-          "description": "Reward points from purchases/referrals/birthdays; membership tiers: Basic, Gold, Platinum, VIP."
-        },
-        {
-          "name": "Secure Payment Processing",
-          "description": "Stripe & PayPal for checkout, verification, invoicing, refunds, subscriptions."
-        },
-        {
-          "name": "Order Management",
-          "description": "Live tracking, order history, PDF invoice downloads, payment status."
-        },
-        {
-          "name": "Interactive Reviews",
-          "description": "Write, rate, like/dislike product reviews."
-        }
-      ],
-      "challengesAndSolutions": [
-        {
-          "problem": "Complex cannabis product metadata",
-          "solution": "Highly normalized PostgreSQL schema via Prisma supporting variants, flavors, THC/CBD, strain classification."
-        },
-        {
-          "problem": "Real-time delivery tracking expectations",
-          "solution": "Socket.io for instant updates + Firebase Cloud Messaging for push notifications."
-        },
-        {
-          "problem": "Customer retention beyond simple discounts",
-          "solution": "Loyalty ecosystem: reward points, referrals, birthday bonuses, tiered memberships."
-        },
-        {
-          "problem": "Maintainability at scale",
-          "solution": "Separated into three specialized apps: Backend API, Customer Storefront, User Dashboard."
-        }
-      ],
-      "security": [
-        "JWT Authentication",
-        "NextAuth session management",
-        "bcrypt password hashing",
-        "Protected API routes",
-        "Secure payment processing",
-        "Role-based authorization",
-        "Zod input validation",
-        "Secure AWS S3 uploads",
-        "Environment-based secret management"
-      ],
-      "performanceOptimizations": [
-        "Server-side rendering",
-        "Route-based code splitting",
-        "Lazy-loaded components",
-        "Optimized API communication",
-        "Redux state optimization",
-        "Lenis smooth scrolling",
-        "GSAP animations",
-        "Efficient Prisma queries",
-        "Optimized image/asset loading"
-      ],
-      "outcome": "A complete digital commerce ecosystem for the dispensary industry combining a high-performance storefront, scalable backend, and feature-rich dashboard with excellent scalability and maintainability."
-    },
+    
     {
       "id": 4,
       "slug": "healthy-home-jkurzweil",
@@ -1091,121 +939,105 @@
       "outcome": "Developed a production-ready AI Career Assistant that leverages RAG and LLMs to generate ATS-friendly resumes, optimize CVs for specific job descriptions, provide personalized interview preparation, and deliver accurate, context-aware career guidance."
     },
     {
-  "id": 10,
-  "slug": "covid19-vaccine-side-effect-prediction",
-  "thumbnail": "/projects/covid19.png",
-  "title": "COVID-19 Vaccine Side Effect Prediction Platform",
-  "category": "Healthcare AI / Machine Learning",
-  "tagline": "Case study platform for predicting COVID-19 vaccine side effects using Machine Learning",
-  "links": {
-    "live": "https://covid19-frontend-ruby.vercel.app/",
-    "github": {
-      "frontend": "https://github.com/Anthic/Covid19-Frontend.git",
-      "backend": "https://github.com/Anthic/Covid19-Backend.git",
-      "ml": "https://github.com/Anthic/covid19-vaccine-prediction.git"
-    }
-  },
-  "role": "Full Stack / Machine Learning Developer",
-  "overview": "Developed a healthcare AI platform that combines COVID-19 information with a machine learning model to predict potential vaccine side effects. Users can enter personal and vaccination-related information to receive a personalized side-effect risk prediction based on a trained ML model.",
-  "targetUsers": [
-    "Individuals planning COVID-19 vaccination",
-    "Healthcare professionals",
-    "Medical researchers and students",
-    "Public health organizations",
-    "Researchers analyzing vaccine side-effect trends"
-  ],
-  "techStack": {
-    "backend": [
-      "Python",
-      "FastAPI / Flask",
-      "Node.js"
-    ],
-    "database": [
-      "MongoDB",
-      "PostgreSQL"
-    ],
-    "frontend": [
-      "React.js",
-      "Next.js",
-      "Tailwind CSS",
-      "Chart.js"
-    ],
-    "mlModule": [
-      "Python",
-      "Pandas",
-      "Scikit-learn",
-      "XGBoost",
-      "Random Forest",
-      "Logistic Regression"
-    ],
-    "dataProcessing": [
-      "NumPy",
-      "Feature Engineering",
-      "Data Preprocessing"
-    ]
-  },
-  "workflow": [
-    "User enters demographic and vaccination-related information.",
-    "The backend validates and preprocesses the submitted data.",
-    "The trained machine learning model predicts the probability of vaccine side effects.",
-    "Prediction results are displayed with risk level and supporting insights.",
-    "Users can compare predictions with historical case study statistics through interactive dashboards."
-  ],
-  "keyFeatures": [
-    "Machine learning-based vaccine side effect prediction",
-    "Interactive COVID-19 case study dashboard",
-    "Personalized risk assessment",
-    "Prediction based on demographic and health information",
-    "Visual analytics and statistical reports",
-    "Multiple ML model comparison",
-    "Responsive web interface",
-    "Separate frontend, backend, and ML architecture"
-  ],
-  "caseStudyDataset": {
-    "source": "Primary survey dataset collected through Google Forms",
-    "participants": "395+ vaccinated participants from Bangladesh",
-    "features": [
-      "Age",
-      "Gender",
-      "Marital Status",
-      "Employment Status",
-      "Region",
-      "Chronic Diseases",
-      "Previous Allergic Conditions",
-      "Vaccine Dose Information",
-      "Side Effect Duration",
-      "Vaccination History"
-    ],
-    "target": "Prediction of COVID-19 vaccine side effects"
-  },
-  "challengesAndSolutions": [
-    {
-      "problem": "Survey dataset contained missing and inconsistent values.",
-      "solution": "Applied preprocessing, data cleaning, and feature engineering."
+      "id": 10,
+      "slug": "covid19-vaccine-side-effect-prediction",
+      "thumbnail": "/projects/covid19.png",
+      "title": "COVID-19 Vaccine Side Effect Prediction Platform",
+      "category": "Healthcare AI / Machine Learning",
+      "tagline": "Case study platform for predicting COVID-19 vaccine side effects using Machine Learning",
+      "links": {
+        "live": "https://covid19-frontend-ruby.vercel.app/",
+        "github": {
+          "frontend": "https://github.com/Anthic/Covid19-Frontend.git",
+          "backend": "https://github.com/Anthic/Covid19-Backend.git",
+          "ml": "https://github.com/Anthic/covid19-vaccine-prediction.git"
+        }
+      },
+      "role": "Full Stack / Machine Learning Developer",
+      "overview": "Developed a healthcare AI platform that combines COVID-19 information with a machine learning model to predict potential vaccine side effects. Users can enter personal and vaccination-related information to receive a personalized side-effect risk prediction based on a trained ML model.",
+      "targetUsers": [
+        "Individuals planning COVID-19 vaccination",
+        "Healthcare professionals",
+        "Medical researchers and students",
+        "Public health organizations",
+        "Researchers analyzing vaccine side-effect trends"
+      ],
+      "techStack": {
+        "backend": ["Python", "FastAPI / Flask", "Node.js"],
+        "database": ["MongoDB", "PostgreSQL"],
+        "frontend": ["React.js", "Next.js", "Tailwind CSS", "Chart.js"],
+        "mlModule": [
+          "Python",
+          "Pandas",
+          "Scikit-learn",
+          "XGBoost",
+          "Random Forest",
+          "Logistic Regression"
+        ],
+        "dataProcessing": ["NumPy", "Feature Engineering", "Data Preprocessing"]
+      },
+      "workflow": [
+        "User enters demographic and vaccination-related information.",
+        "The backend validates and preprocesses the submitted data.",
+        "The trained machine learning model predicts the probability of vaccine side effects.",
+        "Prediction results are displayed with risk level and supporting insights.",
+        "Users can compare predictions with historical case study statistics through interactive dashboards."
+      ],
+      "keyFeatures": [
+        "Machine learning-based vaccine side effect prediction",
+        "Interactive COVID-19 case study dashboard",
+        "Personalized risk assessment",
+        "Prediction based on demographic and health information",
+        "Visual analytics and statistical reports",
+        "Multiple ML model comparison",
+        "Responsive web interface",
+        "Separate frontend, backend, and ML architecture"
+      ],
+      "caseStudyDataset": {
+        "source": "Primary survey dataset collected through Google Forms",
+        "participants": "395+ vaccinated participants from Bangladesh",
+        "features": [
+          "Age",
+          "Gender",
+          "Marital Status",
+          "Employment Status",
+          "Region",
+          "Chronic Diseases",
+          "Previous Allergic Conditions",
+          "Vaccine Dose Information",
+          "Side Effect Duration",
+          "Vaccination History"
+        ],
+        "target": "Prediction of COVID-19 vaccine side effects"
+      },
+      "challengesAndSolutions": [
+        {
+          "problem": "Survey dataset contained missing and inconsistent values.",
+          "solution": "Applied preprocessing, data cleaning, and feature engineering."
+        },
+        {
+          "problem": "Selecting the most effective prediction model.",
+          "solution": "Compared Logistic Regression, Decision Tree, Random Forest, XGBoost, AdaBoost, CatBoost, KNN, and SVM using cross-validation."
+        },
+        {
+          "problem": "Class imbalance affected prediction quality.",
+          "solution": "Applied feature selection and balanced training strategies."
+        },
+        {
+          "problem": "Presenting prediction results in an understandable way.",
+          "solution": "Built interactive dashboards with charts and personalized risk summaries."
+        }
+      ],
+      "futureScope": [
+        "Integration with hospital information systems",
+        "Support for additional vaccine types",
+        "Real-time prediction using live healthcare datasets",
+        "Explainable AI (SHAP/LIME) for prediction transparency",
+        "Doctor recommendation module",
+        "User authentication and patient history management"
+      ],
+      "outcome": "Built an end-to-end healthcare AI platform that predicts potential COVID-19 vaccine side effects using machine learning models trained on real-world survey data. The platform helps users, researchers, and healthcare professionals better understand vaccine side-effect risks through data-driven insights and interactive visualizations."
     },
-    {
-      "problem": "Selecting the most effective prediction model.",
-      "solution": "Compared Logistic Regression, Decision Tree, Random Forest, XGBoost, AdaBoost, CatBoost, KNN, and SVM using cross-validation."
-    },
-    {
-      "problem": "Class imbalance affected prediction quality.",
-      "solution": "Applied feature selection and balanced training strategies."
-    },
-    {
-      "problem": "Presenting prediction results in an understandable way.",
-      "solution": "Built interactive dashboards with charts and personalized risk summaries."
-    }
-  ],
-  "futureScope": [
-    "Integration with hospital information systems",
-    "Support for additional vaccine types",
-    "Real-time prediction using live healthcare datasets",
-    "Explainable AI (SHAP/LIME) for prediction transparency",
-    "Doctor recommendation module",
-    "User authentication and patient history management"
-  ],
-  "outcome": "Built an end-to-end healthcare AI platform that predicts potential COVID-19 vaccine side effects using machine learning models trained on real-world survey data. The platform helps users, researchers, and healthcare professionals better understand vaccine side-effect risks through data-driven insights and interactive visualizations."
-},
     {
       "id": 11,
       "slug": "puropalma",
@@ -1462,92 +1294,93 @@
         "Establishes a reproducible ML pipeline correctly handling demographic survey data nuances, setting a standard for epidemiological ML studies"
       ],
       "outcome": "A robust, generalizable XGBoost-based predictive model for maternal mental health risk, engineered with careful data-leakage prevention, proper feature selection ordering, and rigorous overfitting checks."
-    }, {
-  "id": 14,
-  "slug": "covid19-vaccine-side-effect-prediction-ml",
-  "thumbnail": "/projects/covid19(ml).png",
-  "title": "COVID-19 Vaccine Side Effect Prediction Using Machine Learning",
-  "category": "Machine Learning / Healthcare Research",
-  "tagline": "ML-based prediction of COVID-19 vaccine side effects using real-world survey data from Bangladesh",
-  "links": {
-    "live": null,
-    "github": {
-      "project": "https://github.com/Anthic/covid19-vaccine-prediction"
-    }
-  },
-  "role": "Machine Learning Developer / Researcher",
-  "overview": "Developed a machine learning framework to predict the likelihood of COVID-19 vaccine side effects using demographic, health, and vaccination-related information collected from vaccinated individuals in Bangladesh. The project focuses on early risk assessment and identifying the most influential factors associated with post-vaccination side effects.",
-  "dataset": {
-    "source": "Primary survey dataset collected through Google Forms",
-    "participants": "395 vaccinated participants from Bangladesh",
-    "targetVariable": "COVID-19 Vaccine Side Effect",
-    "features": [
-      "Age",
-      "Gender",
-      "Marital Status",
-      "Employment Status",
-      "Region",
-      "Previous Chronic Conditions",
-      "Previous Allergic Reactions",
-      "Vaccine Dose",
-      "Side Effect Duration",
-      "Vaccination History"
-    ]
-  },
-  "challenges": [
-    {
-      "name": "Real-World Survey Data Quality",
-      "description": "Survey responses contained missing values, inconsistent entries, and categorical variables requiring preprocessing."
     },
     {
-      "name": "Feature Selection",
-      "description": "Identifying the most relevant demographic and medical features was essential to improve model performance and reduce overfitting."
-    },
-    {
-      "name": "Model Generalization",
-      "description": "Preventing overfitting while maintaining strong predictive performance across unseen data."
+      "id": 14,
+      "slug": "covid19-vaccine-side-effect-prediction-ml",
+      "thumbnail": "/projects/covid19(ml).png",
+      "title": "COVID-19 Vaccine Side Effect Prediction Using Machine Learning",
+      "category": "Machine Learning / Healthcare Research",
+      "tagline": "ML-based prediction of COVID-19 vaccine side effects using real-world survey data from Bangladesh",
+      "links": {
+        "live": null,
+        "github": {
+          "project": "https://github.com/Anthic/covid19-vaccine-prediction"
+        }
+      },
+      "role": "Machine Learning Developer / Researcher",
+      "overview": "Developed a machine learning framework to predict the likelihood of COVID-19 vaccine side effects using demographic, health, and vaccination-related information collected from vaccinated individuals in Bangladesh. The project focuses on early risk assessment and identifying the most influential factors associated with post-vaccination side effects.",
+      "dataset": {
+        "source": "Primary survey dataset collected through Google Forms",
+        "participants": "395 vaccinated participants from Bangladesh",
+        "targetVariable": "COVID-19 Vaccine Side Effect",
+        "features": [
+          "Age",
+          "Gender",
+          "Marital Status",
+          "Employment Status",
+          "Region",
+          "Previous Chronic Conditions",
+          "Previous Allergic Reactions",
+          "Vaccine Dose",
+          "Side Effect Duration",
+          "Vaccination History"
+        ]
+      },
+      "challenges": [
+        {
+          "name": "Real-World Survey Data Quality",
+          "description": "Survey responses contained missing values, inconsistent entries, and categorical variables requiring preprocessing."
+        },
+        {
+          "name": "Feature Selection",
+          "description": "Identifying the most relevant demographic and medical features was essential to improve model performance and reduce overfitting."
+        },
+        {
+          "name": "Model Generalization",
+          "description": "Preventing overfitting while maintaining strong predictive performance across unseen data."
+        }
+      ],
+      "methodology": {
+        "dataPreprocessing": "Handled missing values, encoded categorical variables, normalized numerical features, and prepared data for ML training.",
+        "featureSelection": "Applied Mutual Information, Chi-Square, and Random Forest Feature Importance to identify the most influential predictors.",
+        "modelTraining": "Compared multiple supervised machine learning algorithms using cross-validation and performance metrics.",
+        "evaluation": "Measured Accuracy, Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrix to select the best-performing model."
+      },
+      "modelsTrained": [
+        "Random Forest",
+        "XGBoost",
+        "Decision Tree",
+        "AdaBoost",
+        "CatBoost",
+        "Logistic Regression",
+        "K-Nearest Neighbors (KNN)",
+        "Support Vector Machine (SVM)"
+      ],
+      "evaluationApproach": "Compared multiple ML models using Accuracy, Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrix while monitoring overfitting through train-test performance comparison.",
+      "results": {
+        "bestModel": "Random Forest",
+        "keyFindings": [
+          "Random Forest achieved the highest overall prediction performance.",
+          "Feature selection significantly improved model accuracy.",
+          "Previous allergic reactions, chronic diseases, age, and vaccine dose were among the strongest predictors.",
+          "The trained model demonstrated reliable performance for predicting post-vaccination side effects."
+        ],
+        "figures": [
+          "Random Forest Feature Importance",
+          "Model Performance Comparison",
+          "ROC Curve Comparison",
+          "Confusion Matrix",
+          "Accuracy Comparison Across Models"
+        ]
+      },
+      "impact": [
+        "Supports early identification of individuals at higher risk of vaccine side effects.",
+        "Helps healthcare professionals make data-driven vaccination recommendations.",
+        "Provides a reusable machine learning pipeline for healthcare prediction tasks.",
+        "Demonstrates practical application of predictive analytics in public health research."
+      ],
+      "outcome": "Built a robust machine learning prediction system capable of estimating COVID-19 vaccine side-effect risk from demographic and clinical information, with Random Forest emerging as the best-performing model and providing valuable insights for healthcare decision-making."
     }
-  ],
-  "methodology": {
-    "dataPreprocessing": "Handled missing values, encoded categorical variables, normalized numerical features, and prepared data for ML training.",
-    "featureSelection": "Applied Mutual Information, Chi-Square, and Random Forest Feature Importance to identify the most influential predictors.",
-    "modelTraining": "Compared multiple supervised machine learning algorithms using cross-validation and performance metrics.",
-    "evaluation": "Measured Accuracy, Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrix to select the best-performing model."
-  },
-  "modelsTrained": [
-    "Random Forest",
-    "XGBoost",
-    "Decision Tree",
-    "AdaBoost",
-    "CatBoost",
-    "Logistic Regression",
-    "K-Nearest Neighbors (KNN)",
-    "Support Vector Machine (SVM)"
-  ],
-  "evaluationApproach": "Compared multiple ML models using Accuracy, Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrix while monitoring overfitting through train-test performance comparison.",
-  "results": {
-    "bestModel": "Random Forest",
-    "keyFindings": [
-      "Random Forest achieved the highest overall prediction performance.",
-      "Feature selection significantly improved model accuracy.",
-      "Previous allergic reactions, chronic diseases, age, and vaccine dose were among the strongest predictors.",
-      "The trained model demonstrated reliable performance for predicting post-vaccination side effects."
-    ],
-    "figures": [
-      "Random Forest Feature Importance",
-      "Model Performance Comparison",
-      "ROC Curve Comparison",
-      "Confusion Matrix",
-      "Accuracy Comparison Across Models"
-    ]
-  },
-  "impact": [
-    "Supports early identification of individuals at higher risk of vaccine side effects.",
-    "Helps healthcare professionals make data-driven vaccination recommendations.",
-    "Provides a reusable machine learning pipeline for healthcare prediction tasks.",
-    "Demonstrates practical application of predictive analytics in public health research."
-  ],
-  "outcome": "Built a robust machine learning prediction system capable of estimating COVID-19 vaccine side-effect risk from demographic and clinical information, with Random Forest emerging as the best-performing model and providing valuable insights for healthcare decision-making."
-}
   ]
 }
