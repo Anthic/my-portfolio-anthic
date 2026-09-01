@@ -9,7 +9,9 @@ type ExhibitionSectionProps = {
   trigger?: boolean;
 };
 
-export default function ExhibitionSection({ trigger = true }: ExhibitionSectionProps) {
+export default function ExhibitionSection({
+  trigger = true,
+}: ExhibitionSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const customCursorRef = useRef<HTMLDivElement>(null);
@@ -66,7 +68,8 @@ export default function ExhibitionSection({ trigger = true }: ExhibitionSectionP
   const headerOpacity = Math.max(0, 1 - scrollProgress * 3.5);
 
   // Image 4 & 5: [ VIEW CASE ] button visible when approaching whiteboard screen (p: 0.65 -> 1.0)
-  const buttonOpacity = scrollProgress > 0.65 ? Math.min(1, (scrollProgress - 0.65) * 3) : 0;
+  const buttonOpacity =
+    scrollProgress > 0.65 ? Math.min(1, (scrollProgress - 0.65) * 3) : 0;
 
   return (
     <div
@@ -126,10 +129,10 @@ export default function ExhibitionSection({ trigger = true }: ExhibitionSectionP
 
         {/* ── OVERLAY 2: "MORE PROJECTS" Button ─── */}
         <div
-          className="absolute bottom-20 left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto transition-all duration-300 z-20"
+          className="absolute bottom-15 left-1/2 flex items-center justify-center pointer-events-auto transition-all duration-300 z-20"
           style={{
             opacity: buttonOpacity,
-            transform: `translate(-50%, ${Math.max(0, (1 - buttonOpacity) * 20)}px)`,
+            transform: `translate(-50%, calc(-50% + ${Math.max(0, (1 - buttonOpacity) * 20)}px))`,
           }}
         >
           <Link

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import FireCursor from "@/components/Cursor/FireCursor";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,7 +30,13 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-[#090909] text-white" suppressHydrationWarning>{children}</body>
+      <body
+        className="min-h-full bg-[#090909] text-white"
+        suppressHydrationWarning
+      >
+        {children}
+        <FireCursor />
+      </body>
     </html>
   );
 }

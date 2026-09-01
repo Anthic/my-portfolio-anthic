@@ -9,6 +9,7 @@ import NavbarDropAnimation from "@/components/Navbar/NavbarDropAnimation";
 import Hero from "@/components/Hero/Hero";
 import ScrollHijackSection from "@/components/ScrollHijack/ScrollHijackSection";
 import ExhibitionSection from "@/components/Exhibition/ExhibitionSection";
+import ServicesSection from "@/components/Services/ServicesSection";
 
 import BackToTop from "@/components/BackToTop/BackToTop";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -16,6 +17,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 export default function PortfolioPage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
+  const [introStarted, setIntroStarted] = useState(false);
   const [navReady, setNavReady] = useState(false);
 
   const handleNavAnimComplete = useCallback(() => {
@@ -24,6 +26,10 @@ export default function PortfolioPage() {
 
   const handleLoaderComplete = useCallback(() => {
     setLoaded(true);
+  }, []);
+
+  const handleIntroStart = useCallback(() => {
+    setIntroStarted(true);
   }, []);
 
   useEffect(() => {
@@ -86,12 +92,13 @@ export default function PortfolioPage() {
         <Navbar isReady={navReady} />
         <NavbarDropAnimation
           trigger={loaded}
+          onStart={handleIntroStart}
           onComplete={handleNavAnimComplete}
         />
         <main ref={rootRef} className="overflow-hidden bg-[#090909] text-white">
           {/* ── Hero: full-screen video banner ───────────────────────── */}
           <div className="hero-pin-layer relative z-10">
-            <Hero trigger={loaded} />
+            <Hero trigger={introStarted} />
           </div>
 
           {/* ── ScrollHijackSection: Stats → About Me slide transition ─ */}
@@ -99,6 +106,7 @@ export default function PortfolioPage() {
 
           {/* ── ExhibitionSection: 3D Exhibition Gallery Transition ─── */}
           <ExhibitionSection trigger={loaded} />
+          <ServicesSection />
         </main>
         <BackToTop />
       </SmoothScroll>

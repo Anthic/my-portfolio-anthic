@@ -94,11 +94,14 @@ export default function Navbar({ isReady = true }: NavbarProps) {
             stiffness: 260,
             damping: 28,
           }}
-          className="flex h-15 w-[calc(100vw-24px)] max-w-[95%] sm:max-w-160 md:max-w-190 lg:max-w-230 xl:max-w-270 2xl:max-w-310 items-center overflow-hidden rounded-full border border-black/10 bg-[#F6F0F0]/94 px-4 lg:px-5 shadow-[0_18px_42px_rgba(0,0,0,0.12),0_4px_16px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl transition-all duration-300"
+          className="flex h-15 w-[calc(100vw-24px)] max-w-[95%] sm:max-w-160 md:max-w-190 lg:max-w-230 xl:max-w-270 2xl:max-w-310 items-center overflow-hidden rounded-full border border-black/10 bg-[#E8F5FF]/94 px-4 lg:px-5 shadow-[0_18px_42px_rgba(0,0,0,0.12),0_4px_16px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl transition-all duration-300"
           style={{
             backgroundColor: scrolled
-              ? "rgba(246, 240, 240, 0.88)"
-              : "rgba(246, 240, 240, 0.94)",
+              ? "rgba(232, 245, 255, 0.88)"
+              : "rgba(232, 245, 255, 0.94)",
+            backgroundImage: scrolled
+              ? "linear-gradient(135deg, rgba(255,255,255,0.92), rgba(226,244,255,0.88) 52%, rgba(232,255,248,0.86))"
+              : "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
             borderColor: scrolled
               ? "rgba(9, 9, 9, 0.15)"
               : "rgba(9, 9, 9, 0.08)",
@@ -144,7 +147,10 @@ export default function Navbar({ isReady = true }: NavbarProps) {
           <a
             href="#home"
             aria-label="Anthic Kumar Singh portfolio home"
-            className="flex h-14 w-[clamp(140px,42vw,172px)] shrink-0 items-center overflow-hidden rounded-full border border-black/10 bg-[#F6F0F0]/94 p-1.5 shadow-[0_6px_28px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+            className="flex h-14 w-[clamp(140px,42vw,172px)] shrink-0 items-center overflow-hidden rounded-full border border-black/10 p-1.5 shadow-[0_6px_28px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+            style={{
+              background: "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
+            }}
           >
             <div className="relative h-full w-full">
               <Image
@@ -161,7 +167,10 @@ export default function Navbar({ isReady = true }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((current) => !current)}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-black/10 bg-[#F6F0F0]/94 text-black shadow-[0_6px_28px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-black/10 text-black shadow-[0_6px_28px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+            style={{
+              background: "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
+            }}
             aria-label="Menu"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -175,7 +184,10 @@ export default function Navbar({ isReady = true }: NavbarProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 rounded-[28px] border border-black/10 bg-[#F6F0F0]/96 px-5 pb-6 pt-5 shadow-[0_24px_70px_rgba(0,0,0,0.12)] backdrop-blur-2xl"
+              className="mt-3 rounded-[28px] border border-black/10 px-5 pb-6 pt-5 shadow-[0_24px_70px_rgba(0,0,0,0.12)] backdrop-blur-2xl"
+              style={{
+                background: "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
+              }}
             >
               <div className="flex flex-col">
                 {navItems.map((item) => (

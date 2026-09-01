@@ -22,6 +22,7 @@ import { gsap } from "@/lib/gsap";
 
 type Props = {
   trigger: boolean;
+  onStart?: () => void;
   onComplete?: () => void;
 };
 
@@ -76,7 +77,11 @@ function teardropPath(
 
 /* ─── Component ─────────────────────────────────────────────────────────────── */
 
-export default function NavbarDropAnimation({ trigger, onComplete }: Props) {
+export default function NavbarDropAnimation({
+  trigger,
+  onStart,
+  onComplete,
+}: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dropRef = useRef<SVGPathElement>(null);
   const gloss1Ref = useRef<SVGEllipseElement>(null); // primary highlight
@@ -104,6 +109,8 @@ export default function NavbarDropAnimation({ trigger, onComplete }: Props) {
     function run() {
       const svg = svgRef.current;
       if (!svg) return;
+
+      onStart?.();
 
       /* ── 1. Measure live navbar pill ──────────────────────────────────── */
       const desktopNav = document.querySelector<HTMLElement>(
@@ -458,6 +465,9 @@ export default function NavbarDropAnimation({ trigger, onComplete }: Props) {
         [],
         ">",
       );
+
+      const originalDuration = tl.duration();
+      tl.timeScale(originalDuration / Math.max(originalDuration - 1, 0.01));
     }
 
     return () => {
@@ -466,7 +476,7 @@ export default function NavbarDropAnimation({ trigger, onComplete }: Props) {
       tlRef.current?.kill();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trigger]);
+  }, [trigger, onStart]);
 
   /* ── Dev replay helper — remove the useEffect below for production ── */
   useEffect(() => {
@@ -531,6 +541,12 @@ export default function NavbarDropAnimation({ trigger, onComplete }: Props) {
           <feComposite in="SourceGraphic" in2="goo" operator="atop" />
         </filter>
 
+        <linearGradient id="nda-liquid" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="52%" stopColor="#E2F4FF" />
+          <stop offset="100%" stopColor="#E8FFF8" />
+        </linearGradient>
+
         {/* Primary specular highlight — upper-left bright catch-light */}
         <radialGradient id="nda-gloss1" cx="30%" cy="22%" r="60%">
           <stop offset="0%" stopColor="rgba(255,255,255,0.95)" />
@@ -547,11 +563,11 @@ export default function NavbarDropAnimation({ trigger, onComplete }: Props) {
 
       {/* ── GOO layer: drop body + expanding bar share the filter ── */}
       <g filter="url(#nda-goo)">
-        {/* Teardrop body using #F6F0F0 to match light navbar */}
-        <path ref={dropRef} fill="#F6F0F0" />
+        {/* Teardrop body matches the ice-blue navbar. */}
+        <path ref={dropRef} fill="url(#nda-liquid)" />
 
         {/* Navbar pill rectangle that morphs open during phase 4 */}
-        <rect ref={barRef} fill="#F6F0F0" />
+        <rect ref={barRef} fill="url(#nda-liquid)" />
       </g>
 
       {/* ── Gloss highlights — outside filter so they stay pixel-crisp ── */}
@@ -562,26 +578,26 @@ export default function NavbarDropAnimation({ trigger, onComplete }: Props) {
       <ellipse
         ref={rip1Ref}
         fill="none"
-        stroke="rgba(246, 240, 240, 0.45)"
+        stroke="rgba(232, 245, 255, 0.45)"
         strokeWidth="1.8"
       />
       <ellipse
         ref={rip2Ref}
         fill="none"
-        stroke="rgba(246, 240, 240, 0.28)"
+        stroke="rgba(232, 245, 255, 0.28)"
         strokeWidth="1.3"
       />
       <ellipse
         ref={rip3Ref}
         fill="none"
-        stroke="rgba(246, 240, 240, 0.12)"
+        stroke="rgba(232, 245, 255, 0.12)"
         strokeWidth="1.0"
       />
 
       {/* ── Micro satellite droplets that shoot out on impact ── */}
-      <circle ref={sat1Ref} fill="#F6F0F0" fillOpacity="0.8" />
-      <circle ref={sat2Ref} fill="#F6F0F0" fillOpacity="0.6" />
-      <circle ref={sat3Ref} fill="#F6F0F0" fillOpacity="0.4" />
+      <circle ref={sat1Ref} fill="#E8F5FF" fillOpacity="0.8" />
+      <circle ref={sat2Ref} fill="#E8F5FF" fillOpacity="0.6" />
+      <circle ref={sat3Ref} fill="#E8F5FF" fillOpacity="0.4" />
     </svg>
   );
 }
