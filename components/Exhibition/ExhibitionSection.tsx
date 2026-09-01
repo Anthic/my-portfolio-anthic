@@ -68,8 +68,13 @@ export default function ExhibitionSection({
   const headerOpacity = Math.max(0, 1 - scrollProgress * 3.5);
 
   // Image 4 & 5: [ VIEW CASE ] button visible when approaching whiteboard screen (p: 0.65 -> 1.0)
-  const buttonOpacity =
-    scrollProgress > 0.65 ? Math.min(1, (scrollProgress - 0.65) * 3) : 0;
+  const buttonProgress = gsap.utils.clamp(
+    0,
+    1,
+    (scrollProgress - 0.65) / 0.28,
+  );
+  // Ease the scroll-driven values directly so the button has no stepped CSS lag.
+  const buttonOpacity = 1 - Math.pow(1 - buttonProgress, 3);
 
   return (
     <div
@@ -129,15 +134,16 @@ export default function ExhibitionSection({
 
         {/* ── OVERLAY 2: "MORE PROJECTS" Button ─── */}
         <div
-          className="absolute bottom-15 left-1/2 flex items-center justify-center pointer-events-auto transition-all duration-300 z-20"
+          className="absolute bottom-5 left-1/2 z-20 flex items-center justify-center will-change-transform sm:bottom-8"
           style={{
             opacity: buttonOpacity,
-            transform: `translate(-50%, calc(-50% + ${Math.max(0, (1 - buttonOpacity) * 20)}px))`,
+            transform: `translate3d(-50%, ${Math.max(0, (1 - buttonOpacity) * 42)}px, 0) scale(${0.96 + buttonOpacity * 0.04})`,
+            pointerEvents: buttonOpacity > 0.05 ? "auto" : "none",
           }}
         >
           <Link
             href="/projects"
-            className="group flex items-center justify-center rounded-full bg-[#607456] hover:bg-[#4f6146] px-6 py-3 text-xs md:text-sm font-semibold uppercase tracking-[0.14em] text-[#F6F0F0] transition-all duration-300 hover:shadow-[0_0_20px_rgba(96,116,86,0.4)] active:scale-95 cursor-pointer shadow-2xl"
+            className="group flex items-center justify-center rounded-full bg-[#607456] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F6F0F0] shadow-2xl transition-[background-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#4f6146] hover:shadow-[0_0_20px_rgba(96,116,86,0.4)] active:scale-95 md:text-sm"
           >
             MORE PROJECTS
           </Link>

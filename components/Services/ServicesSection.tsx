@@ -4,22 +4,25 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import type { IconType } from "react-icons";
 import {
+  SiHuggingface,
   SiJupyter,
   SiLangchain,
+  SiLanggraph,
   SiNextdotjs,
   SiNodedotjs,
+  SiOpenrouter,
   SiPandas,
   SiPlotly,
   SiPostgresql,
   SiPython,
-  SiPytorch,
   SiR,
   SiReact,
+  SiScipy,
   SiScikitlearn,
+  SiTensorflow,
 } from "react-icons/si";
-import { TbBrain, TbMathFunction, TbSparkles, TbTool } from "react-icons/tb";
 
-type ServiceIcon = { label: string; Icon: IconType };
+type ServiceIcon = { label: string; Icon: IconType; color: string };
 
 type Service = {
   title: string;
@@ -33,48 +36,48 @@ const services: Service[] = [
     title: "Full-Stack Development",
     detail: "Scalable product experiences from interface to infrastructure.",
     leftLogos: [
-      { label: "React", Icon: SiReact },
-      { label: "Next.js", Icon: SiNextdotjs },
+      { label: "React", Icon: SiReact, color: "#61DAFB" },
+      { label: "Next.js", Icon: SiNextdotjs, color: "#F6F0F0" },
     ],
     rightLogos: [
-      { label: "Node.js", Icon: SiNodedotjs },
-      { label: "PostgreSQL", Icon: SiPostgresql },
+      { label: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
+      { label: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
     ],
   },
   {
     title: "Agentic AI & Generative AI",
     detail: "Useful AI systems with thoughtful tools, memory, and workflows.",
     leftLogos: [
-      { label: "AI", Icon: TbSparkles },
-      { label: "LangChain", Icon: SiLangchain },
+      { label: "Hugging Face", Icon: SiHuggingface, color: "#FFD21E" },
+      { label: "LangChain", Icon: SiLangchain, color: "#43C8C8" },
     ],
     rightLogos: [
-      { label: "Agents", Icon: TbBrain },
-      { label: "Tools", Icon: TbTool },
+      { label: "LangGraph", Icon: SiLanggraph, color: "#7C3AED" },
+      { label: "OpenRouter", Icon: SiOpenrouter, color: "#FF4B00" },
     ],
   },
   {
     title: "Machine Learning & Data Science",
     detail: "Reliable models, data pipelines, and clear decision support.",
     leftLogos: [
-      { label: "Python", Icon: SiPython },
-      { label: "PyTorch", Icon: SiPytorch },
+      { label: "Python", Icon: SiPython, color: "#3776AB" },
+      { label: "TensorFlow", Icon: SiTensorflow, color: "#FF6F00" },
     ],
     rightLogos: [
-      { label: "scikit-learn", Icon: SiScikitlearn },
-      { label: "Pandas", Icon: SiPandas },
+      { label: "scikit-learn", Icon: SiScikitlearn, color: "#F7931E" },
+      { label: "Pandas", Icon: SiPandas, color: "#A8C6FA" },
     ],
   },
   {
     title: "Statistics",
     detail: "Rigorous analysis that turns uncertainty into direction.",
     leftLogos: [
-      { label: "R", Icon: SiR },
-      { label: "Jupyter", Icon: SiJupyter },
+      { label: "R", Icon: SiR, color: "#276DC3" },
+      { label: "Jupyter", Icon: SiJupyter, color: "#F37626" },
     ],
     rightLogos: [
-      { label: "Plotly", Icon: SiPlotly },
-      { label: "Analysis", Icon: TbMathFunction },
+      { label: "SciPy", Icon: SiScipy, color: "#8CAAE6" },
+      { label: "Plotly", Icon: SiPlotly, color: "#3F4F75" },
     ],
   },
 ];
@@ -82,7 +85,7 @@ const services: Service[] = [
 function ServiceIconStack({ icons }: { icons: ServiceIcon[] }) {
   return (
     <div className="flex items-center gap-2">
-      {icons.map(({ label, Icon }) => (
+      {icons.map(({ label, Icon, color }) => (
         <span
           key={label}
           data-service-logo
@@ -94,6 +97,7 @@ function ServiceIconStack({ icons }: { icons: ServiceIcon[] }) {
             data-service-icon
             aria-hidden="true"
             className="h-5 w-5 will-change-transform"
+            style={{ color }}
           />
         </span>
       ))}
