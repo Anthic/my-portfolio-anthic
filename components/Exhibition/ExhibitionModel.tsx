@@ -202,12 +202,14 @@ export default function ExhibitionModel({
   }, [clonedScene, beamTexture]);
 
   // Responsive aspect-ratio model scale - balanced for clean room proportion
+  const isNarrowViewport = viewport.aspect < 0.8;
   const aspectMultiplier = Math.max(1, viewport.aspect / 1.6);
-  const baseScale = 3.4 * aspectMultiplier;
+  const baseScale = (isNarrowViewport ? 2.65 : 3.4) * aspectMultiplier;
+  const scrollScaleGrowth = isNarrowViewport ? 0.2 : 0.4;
 
   useFrame((_, delta) => {
     if (!groupRef.current) return;
-    const targetScale = baseScale * (1.0 + scrollProgress * 0.4);
+    const targetScale = baseScale * (1.0 + scrollProgress * scrollScaleGrowth);
     const damp = Math.min(1, delta * 5.0);
 
     // Scale group on scroll

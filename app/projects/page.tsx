@@ -77,55 +77,59 @@ function matchesFilter(project: Project, key: string): boolean {
 // ── Distinct Card Tone Palette (Premium dark themes with vibrant accent glows) ──
 const CARD_TONES = [
   {
-    bg: "rgba(12, 18, 12, 0.96)",
-    border: "rgba(96, 116, 86, 0.5)",
-    accent: "#a3bd96",
-    highlight: "#607456",
-    tagBg: "rgba(96, 116, 86, 0.2)",
-    badgeBorder: "rgba(163, 189, 150, 0.3)",
+    bg: "linear-gradient(135deg, #172315 0%, #0a0e09 58%, #1f301a 100%)",
+    border: "#c6ff5f",
+    accent: "#d9ff94",
+    highlight: "#84cc16",
+    tagBg: "rgba(198, 255, 95, 0.13)",
+    badgeBorder: "rgba(198, 255, 95, 0.5)",
   },
   {
-    bg: "rgba(10, 15, 24, 0.96)",
-    border: "rgba(59, 130, 246, 0.4)",
-    accent: "#93c5fd",
-    highlight: "#3b82f6",
-    tagBg: "rgba(59, 130, 246, 0.18)",
-    badgeBorder: "rgba(147, 197, 253, 0.3)",
+    bg: "linear-gradient(135deg, #152641 0%, #080c16 60%, #12355d 100%)",
+    border: "#5eeaff",
+    accent: "#a5f3fc",
+    highlight: "#0284c7",
+    tagBg: "rgba(94, 234, 255, 0.13)",
+    badgeBorder: "rgba(94, 234, 255, 0.48)",
   },
   {
-    bg: "rgba(18, 10, 24, 0.96)",
-    border: "rgba(168, 85, 247, 0.4)",
-    accent: "#d8b4fe",
-    highlight: "#a855f7",
-    tagBg: "rgba(168, 85, 247, 0.18)",
-    badgeBorder: "rgba(216, 180, 254, 0.3)",
+    bg: "linear-gradient(135deg, #321942 0%, #100812 60%, #3d1752 100%)",
+    border: "#e879f9",
+    accent: "#f0abfc",
+    highlight: "#a21caf",
+    tagBg: "rgba(232, 121, 249, 0.13)",
+    badgeBorder: "rgba(232, 121, 249, 0.5)",
   },
   {
-    bg: "rgba(24, 17, 10, 0.96)",
-    border: "rgba(245, 158, 11, 0.4)",
+    bg: "linear-gradient(135deg, #3b260d 0%, #110c06 60%, #50350b 100%)",
+    border: "#fbbf24",
     accent: "#fde68a",
-    highlight: "#f59e0b",
-    tagBg: "rgba(245, 158, 11, 0.18)",
-    badgeBorder: "rgba(253, 230, 138, 0.3)",
+    highlight: "#d97706",
+    tagBg: "rgba(251, 191, 36, 0.13)",
+    badgeBorder: "rgba(251, 191, 36, 0.5)",
   },
   {
-    bg: "rgba(10, 24, 22, 0.96)",
-    border: "rgba(20, 184, 166, 0.4)",
+    bg: "linear-gradient(135deg, #12342e 0%, #071210 60%, #115048 100%)",
+    border: "#2dd4bf",
     accent: "#99f6e4",
-    highlight: "#14b8a6",
-    tagBg: "rgba(20, 184, 166, 0.18)",
-    badgeBorder: "rgba(153, 246, 228, 0.3)",
+    highlight: "#0f766e",
+    tagBg: "rgba(45, 212, 191, 0.13)",
+    badgeBorder: "rgba(45, 212, 191, 0.5)",
   },
 ];
 
-const PEEK = 28;
-const SCALE_STEP = 0.035;
+const PEEK = 24;
+const SCALE_STEP = 0.032;
 
 function stackPose(index: number) {
   return {
     y: index * PEEK,
     scale: 1 - index * SCALE_STEP,
   };
+}
+
+function formatTechGroupLabel(group: string) {
+  return group.replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase();
 }
 
 export default function ProjectsPage() {
@@ -142,7 +146,7 @@ export default function ProjectsPage() {
     if (typeof window === "undefined") return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.72,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -209,9 +213,9 @@ function IntroHeader({
   }, []);
 
   return (
-    <header ref={containerRef} className="pt-8 pb-3 max-w-6xl mx-auto px-4 sm:px-6">
+    <header ref={containerRef} className="pt-7 pb-0 max-w-6xl mx-auto px-4 sm:px-6">
       {/* Top Bar */}
-      <div className="intro-elem flex items-center justify-between mb-6">
+      <div className="intro-elem flex items-center justify-between mb-5">
         <Link
           href="/"
           className="group flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md text-xs font-semibold text-white/80 hover:text-white hover:bg-white/[0.08] hover:border-white/20 transition-all shadow-lg"
@@ -227,7 +231,7 @@ function IntroHeader({
       </div>
 
       {/* Hero Heading */}
-      <div className="text-center max-w-2xl mx-auto mb-6">
+      <div className="text-center max-w-2xl mx-auto mb-4">
         <h1 className="intro-elem text-3xl sm:text-5xl font-black uppercase tracking-tight mb-2">
           Featured <span className="text-[#a3bd96]">Projects</span>
         </h1>
@@ -271,9 +275,6 @@ function StackDeck({
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<HTMLElement[]>([]);
 
-  // Reset refs before rendering
-  cardRefs.current = [];
-
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -286,8 +287,10 @@ function StackDeck({
       cards.forEach((card, i) => {
         gsap.set(card, {
           zIndex: cards.length - i,
-          y: window.innerHeight * 0.22 + i * PEEK,
-          scale: stackPose(i).scale * 0.94,
+          y:
+            window.innerHeight * (window.innerWidth < 640 ? 0.055 : 0.12) +
+            i * PEEK,
+          scale: stackPose(i).scale * 0.96,
           rotate: 0,
           force3D: true,
           transformOrigin: "50% 0%",
@@ -298,7 +301,7 @@ function StackDeck({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${cards.length * (window.innerHeight * 0.75)}`,
+          end: () => `+=${cards.length * (window.innerHeight * 0.48)}`,
           pin: true,
           scrub: true,
           invalidateOnRefresh: true,
@@ -311,33 +314,33 @@ function StackDeck({
           card,
           {
             ...stackPose(i),
-            ease: "power1.out",
-            duration: 1,
+            ease: "power3.out",
+            duration: 0.68,
             force3D: true,
           },
-          i * 0.08
+          i * 0.04
         );
       });
 
-      tl.to({}, { duration: 0.2 });
+      tl.to({}, { duration: 0.08 });
 
       // Phase 2: Card Fly Off
       const flyAt = tl.duration();
       const flying = cards.slice(0, -1);
 
       flying.forEach((card, i) => {
-        const time = flyAt + i * 0.85;
+        const time = flyAt + i * 0.58;
         const behind = cards.slice(i + 1);
 
         tl.to(
           card,
           {
-            y: () => -window.innerHeight * 1.05,
-            rotate: -15,
+            y: () => -window.innerHeight * 1.1,
+            rotate: -12,
             scale: 0.95,
             opacity: 0,
-            ease: "power1.inOut",
-            duration: 1,
+            ease: "power2.inOut",
+            duration: 0.72,
             force3D: true,
           },
           time
@@ -348,15 +351,15 @@ function StackDeck({
           {
             y: (index: number) => stackPose(index).y,
             scale: (index: number) => stackPose(index).scale,
-            ease: "power1.out",
-            duration: 1,
+            ease: "power3.out",
+            duration: 0.72,
             force3D: true,
           },
           time
         );
       });
 
-      tl.to({}, { duration: 0.3 });
+      tl.to({}, { duration: 0.12 });
     }, section);
 
     const handleResize = () => ScrollTrigger.refresh();
@@ -379,10 +382,10 @@ function StackDeck({
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-4 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-start px-4 pt-2 pb-4 overflow-hidden"
     >
       <div className="relative w-full max-w-[1020px] mx-auto">
-        <div className="relative w-full h-[600px] sm:h-[650px]">
+        <div className="relative w-full h-[560px] sm:h-[630px]">
           {projects.map((project, i) => {
             const tone = CARD_TONES[i % CARD_TONES.length];
             return (
@@ -427,14 +430,24 @@ function VerticalProjectCard({
 }) {
   const indexStr = (index + 1).toString().padStart(2, "0");
 
-  const techItems = useMemo(() => {
+  const techGroups = useMemo(() => {
     if (!project.techStack) return [];
-    if (Array.isArray(project.techStack)) return project.techStack.slice(0, 6);
-    const all: string[] = [];
-    Object.values(project.techStack).forEach((v) => {
-      if (Array.isArray(v)) all.push(...v);
-    });
-    return all.slice(0, 6);
+    if (Array.isArray(project.techStack)) {
+      return [{ label: "CORE STACK", items: project.techStack.slice(0, 4) }];
+    }
+
+    return Object.entries(project.techStack)
+      .filter(([, tools]) => Array.isArray(tools) && tools.length > 0)
+      .map(([group, tools]) => ({
+        label: formatTechGroupLabel(group),
+        items: (tools as string[]).slice(0, 3),
+      }))
+      .sort((a, b) => {
+        const aBackend = a.label.includes("BACKEND") ? -1 : 0;
+        const bBackend = b.label.includes("BACKEND") ? -1 : 0;
+        return aBackend - bBackend;
+      })
+      .slice(0, 3);
   }, [project.techStack]);
 
   const keyFeatureHighlights = useMemo(() => {
@@ -451,15 +464,15 @@ function VerticalProjectCard({
       style={{
         position: "absolute",
         inset: 0,
-        backgroundColor: tone.bg,
+        background: tone.bg,
         borderColor: tone.border,
-        boxShadow: `0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 30px ${tone.border}`,
+        boxShadow: `10px 10px 0 rgba(0, 0, 0, 0.75), 0 0 0 1px ${tone.border}`,
         willChange: "transform, opacity",
       }}
-      className="group flex flex-col rounded-3xl border shadow-2xl overflow-hidden cursor-pointer backdrop-blur-2xl transition-all duration-300 hover:border-white/40"
+      className="group flex flex-col rounded-sm border-2 shadow-2xl overflow-hidden cursor-pointer transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-1 hover:shadow-[14px_14px_0_rgba(0,0,0,0.8)]"
     >
       {/* ── Top Section: Full Clean Thumbnail Banner ─────────────────── */}
-      <div className="relative w-full h-[52%] bg-black/60 overflow-hidden flex items-center justify-center border-b border-white/10">
+      <div className="relative w-full h-[40%] sm:h-[52%] bg-black/60 overflow-hidden flex items-center justify-center border-b-2 border-white/15">
         {project.thumbnail ? (
           <img
             src={project.thumbnail}
@@ -476,7 +489,7 @@ function VerticalProjectCard({
         )}
 
         {/* Index Overlay Badge (Top Left) */}
-        <div className="absolute top-3.5 left-4 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-xs font-mono font-bold text-white flex items-center gap-1.5">
+        <div className="absolute top-3.5 left-4 px-3 py-1 bg-black/85 border border-white/30 text-xs font-mono font-bold text-white flex items-center gap-1.5">
           <span style={{ color: tone.accent }}>[{indexStr}]</span>
         </div>
 
@@ -491,41 +504,41 @@ function VerticalProjectCard({
             <span className="text-[11px] font-mono text-white/60">Featured Project</span>
           )}
 
-          {techItems.length > 0 && (
+          {techGroups.length > 0 && (
             <span className="text-[10px] font-mono text-white/50 hidden sm:inline-block">
-              {techItems.length}+ TECH MODULES
+              {techGroups.length} TECH DOMAINS
             </span>
           )}
         </div>
       </div>
 
       {/* ── Bottom Section: Content + Badges Moved to Right Side ─────── */}
-      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+      <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
         <div>
           {/* Header Row: Left Title | Right Badges (Category & Live tag moved here!) */}
-          <div className="flex items-start justify-between gap-4 mb-2">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4 mb-2">
             <h3
               style={{ color: tone.accent }}
-              className="text-xl sm:text-2xl font-black tracking-tight group-hover:text-white transition-colors line-clamp-1 flex-1"
+              className="text-lg leading-tight sm:text-2xl font-black tracking-tight group-hover:text-white transition-colors break-words flex-1"
             >
               {project.title}
             </h3>
 
             {/* Right Side Badges Container */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <div
                 style={{
                   backgroundColor: tone.tagBg,
                   color: tone.accent,
                   borderColor: tone.badgeBorder,
                 }}
-                className="px-3 py-1 rounded-full border text-[10px] font-mono uppercase tracking-wider font-semibold backdrop-blur-md"
+                className="px-3 py-1 border text-[10px] font-mono uppercase tracking-wider font-semibold"
               >
                 {project.category}
               </div>
 
               {project.links?.live && (
-                <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-mono font-semibold text-emerald-300 backdrop-blur-md">
+                <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/20 border border-emerald-400/60 text-[10px] font-mono font-semibold text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
                   <span>LIVE</span>
                 </div>
@@ -551,20 +564,32 @@ function VerticalProjectCard({
           )}
 
           {/* Tech Badges */}
-          {techItems.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mb-2">
-              {techItems.map((tech) => (
-                <span
-                  key={tech}
-                  style={{
-                    backgroundColor: tone.tagBg,
-                    borderColor: tone.badgeBorder,
-                    color: tone.accent,
-                  }}
-                  className="px-2.5 py-1 rounded-lg border text-[10px] font-mono font-medium backdrop-blur-sm"
-                >
-                  {tech}
-                </span>
+          {techGroups.length > 0 && (
+            <div className="space-y-2 mb-2">
+              {techGroups.map((group) => (
+                <div key={group.label} className="flex items-start gap-2">
+                  <span
+                    style={{ color: tone.accent }}
+                    className="w-[62px] shrink-0 pt-1 text-[9px] font-mono font-bold tracking-wider"
+                  >
+                    {group.label}
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((tech) => (
+                      <span
+                        key={`${group.label}-${tech}`}
+                        style={{
+                          backgroundColor: tone.tagBg,
+                          borderColor: tone.badgeBorder,
+                          color: tone.accent,
+                        }}
+                        className="px-2 py-1 border text-[9px] sm:text-[10px] font-mono font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           )}
@@ -575,7 +600,7 @@ function VerticalProjectCard({
           <div className="flex items-center gap-2">
             <div
               style={{ backgroundColor: tone.highlight }}
-              className="group/btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-xs font-semibold transition-all shadow-lg hover:brightness-110"
+              className="group/btn inline-flex items-center gap-2 px-4 py-2 text-white text-xs font-semibold transition-all shadow-[3px_3px_0_rgba(255,255,255,0.25)] hover:-translate-y-0.5 hover:brightness-110"
             >
               <span>Explore Specifications</span>
               <ArrowUpRight
@@ -591,7 +616,7 @@ function VerticalProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-colors border border-white/15"
+              className="p-2 bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-colors border border-white/25"
               title="Visit Live Site"
             >
               <ExternalLink size={14} />

@@ -1,26 +1,53 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { getLenisInstance } from "@/lib/lenis";
 
 const navItems = [
-  { label: "Work", href: "#projects" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Credentials", href: "#stack" },
+  { label: "Work", href: "#recent-works", scrollTarget: "#recent-works" },
+  { label: "Services", href: "#services", scrollTarget: "#services" },
+  // These are phases within the pinned About sequence, rather than separate
+  // DOM sections. Their progress values place the visitor at the relevant view.
+  {
+    label: "About",
+    href: "#about",
+    scrollTarget: "#about",
+    sequenceProgress: 0.38,
+  },
+  {
+    label: "Stats",
+    href: "#statistics",
+    scrollTarget: "#about",
+    sequenceProgress: 0,
+  },
+  {
+    label: "Stack",
+    href: "#stack",
+    scrollTarget: "#about",
+    sequenceProgress: 0.8,
+  },
 ];
 
 type NavbarProps = {
   isReady?: boolean;
 };
 
-function NavLink({ label, href }: { label: string; href: string }) {
+function NavLink({
+  label,
+  href,
+  onClick,
+}: {
+  label: string;
+  href: string;
+  onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
+}) {
   return (
     <a
       href={href}
+      onClick={onClick}
       className="whitespace-nowrap rounded-full px-3 xl:px-4 py-2 text-[11px] lg:text-[12px] xl:text-[13px] 2xl:text-[14px] font-semibold uppercase tracking-widest text-black/60 transition-colors duration-200 hover:bg-black/5 hover:text-black"
       style={{ fontFamily: "Satoshi, system-ui, sans-serif" }}
     >
@@ -75,6 +102,30 @@ export default function Navbar({ isReady = true }: NavbarProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const scrollToSection = (
+    event: MouseEvent<HTMLAnchorElement>,
+    item: (typeof navItems)[number],
+  ) => {
+    event.preventDefault();
+
+    const target = document.querySelector<HTMLElement>(item.scrollTarget);
+    if (!target) return;
+
+    const sequenceOffset = item.sequenceProgress
+      ? window.innerHeight * 8 * item.sequenceProgress
+      : 0;
+    const top =
+      target.getBoundingClientRect().top + window.scrollY + sequenceOffset;
+    const lenis = getLenisInstance();
+
+    if (lenis) {
+      lenis.scrollTo(top, { offset: -84, duration: 1.05 });
+    } else {
+      window.scrollTo({ top: top - 84, behavior: "smooth" });
+    }
+
+    window.history.replaceState(null, "", item.href);
+  };
 
   return (
     <>
@@ -82,7 +133,8 @@ export default function Navbar({ isReady = true }: NavbarProps) {
         className="fixed left-0 top-0 z-50 hidden w-full justify-center px-3 pt-4 md:flex"
         aria-label="Primary navigation"
         style={{
-          transform: (visible || mobileOpen) ? "translateY(0)" : "translateY(-120px)",
+          transform:
+            visible || mobileOpen ? "translateY(0)" : "translateY(-120px)",
           transition: "transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
         }}
       >
@@ -127,7 +179,12 @@ export default function Navbar({ isReady = true }: NavbarProps) {
 
           <div className="flex min-w-0 flex-1 items-center justify-center gap-2 md:gap-3 lg:gap-4 xl:gap-5 2xl:gap-6">
             {navItems.map((item) => (
-              <NavLink key={item.label} label={item.label} href={item.href} />
+              <NavLink
+                key={item.label}
+                label={item.label}
+                href={item.href}
+                onClick={(event) => scrollToSection(event, item)}
+              />
             ))}
           </div>
 
@@ -139,7 +196,8 @@ export default function Navbar({ isReady = true }: NavbarProps) {
         className="fixed left-0 top-0 z-50 w-full px-4 pt-4 md:hidden"
         aria-label="Mobile navigation"
         style={{
-          transform: (visible || mobileOpen) ? "translateY(0)" : "translateY(-120px)",
+          transform:
+            visible || mobileOpen ? "translateY(0)" : "translateY(-120px)",
           transition: "transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)",
         }}
       >
@@ -149,7 +207,8 @@ export default function Navbar({ isReady = true }: NavbarProps) {
             aria-label="Anthic Kumar Singh portfolio home"
             className="flex h-14 w-[clamp(140px,42vw,172px)] shrink-0 items-center overflow-hidden rounded-full border border-black/10 p-1.5 shadow-[0_6px_28px_rgba(0,0,0,0.12)] backdrop-blur-xl"
             style={{
-              background: "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
+              background:
+                "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
             }}
           >
             <div className="relative h-full w-full">
@@ -169,7 +228,8 @@ export default function Navbar({ isReady = true }: NavbarProps) {
             onClick={() => setMobileOpen((current) => !current)}
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-black/10 text-black shadow-[0_6px_28px_rgba(0,0,0,0.12)] backdrop-blur-xl"
             style={{
-              background: "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
+              background:
+                "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
             }}
             aria-label="Menu"
           >
@@ -186,7 +246,8 @@ export default function Navbar({ isReady = true }: NavbarProps) {
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="mt-3 rounded-[28px] border border-black/10 px-5 pb-6 pt-5 shadow-[0_24px_70px_rgba(0,0,0,0.12)] backdrop-blur-2xl"
               style={{
-                background: "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
+                background:
+                  "linear-gradient(135deg, rgba(255,255,255,0.98), rgba(226,244,255,0.94) 52%, rgba(232,255,248,0.92))",
               }}
             >
               <div className="flex flex-col">
@@ -194,7 +255,10 @@ export default function Navbar({ isReady = true }: NavbarProps) {
                   <a
                     key={item.label}
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(event) => {
+                      setMobileOpen(false);
+                      scrollToSection(event, item);
+                    }}
                     className="flex items-center justify-between border-b border-black/8 py-3.5 text-[clamp(1.35rem,6vw,1.8rem)] font-black tracking-[-0.04em] text-black"
                     style={{ fontFamily: "Satoshi, system-ui, sans-serif" }}
                   >

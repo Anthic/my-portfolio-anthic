@@ -83,3 +83,52 @@ body {
 .scroll-hijack-root {
   will-change: transform;
 }
+
+/* Mobile browser toolbars change the legacy vh unit while scrolling. Keeping
+   the pinned sequence on the dynamic viewport prevents its panels stacking or
+   racing ahead of their GSAP ScrollTriggers. */
+@media (max-width: 767px) {
+  .scroll-hijack-wrapper {
+    height: 800dvh !important;
+  }
+
+  .scroll-hijack-sticky {
+    height: 100dvh !important;
+  }
+
+  /* The desktop track slides sideways. On mobile, the exact same two panels
+     stack vertically so About Me enters from below instead. */
+  .scroll-hijack-track {
+    width: 100vw !important;
+    height: 200dvh !important;
+    flex-direction: column;
+  }
+
+  .scroll-hijack-panel {
+    width: 100vw !important;
+    height: 100dvh !important;
+  }
+
+  /* The desktop side labels share the centre line with the About button. On a
+     narrow viewport, place them above and below it so they cannot overlap. */
+  .about-intro-label {
+    left: 50% !important;
+    right: auto !important;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    transform: translateX(-50%) !important;
+    text-align: center;
+  }
+
+  .about-intro-label--story {
+    top: calc(50% - 5.5rem) !important;
+  }
+
+  .about-intro-label--scroll {
+    top: calc(50% + 4.5rem) !important;
+  }
+
+  .about-intro-button {
+    transform: scale(0.9);
+  }
+}

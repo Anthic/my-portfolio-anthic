@@ -140,6 +140,8 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
     if (!wrapper || !panel) return;
 
     const ctx = gsap.context(() => {
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      const viewportHeight = () => window.innerHeight;
       const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
@@ -147,7 +149,11 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
       if (reduceMotion) {
         if (introRef.current) gsap.set(introRef.current, { autoAlpha: 0 });
         if (cardRef.current) gsap.set(cardRef.current, { y: 0, scale: 1, borderRadius: 0 });
-        if (contentRef.current) gsap.set(contentRef.current, { y: "-200vh" });
+        if (contentRef.current) {
+          gsap.set(contentRef.current, {
+            y: isMobile ? () => -viewportHeight() * 2 : "-200vh",
+          });
+        }
         return;
       }
 
@@ -165,7 +171,7 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
         gsap.fromTo(
           cardRef.current,
           {
-            y: "60vh",
+            y: isMobile ? () => viewportHeight() * 0.6 : "60vh",
             scale: 0.8,
             borderRadius: "60px 60px 0 0",
           },
@@ -180,12 +186,15 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
               start: "40% top",
               end: "54% top",
               scrub: 1,
+              invalidateOnRefresh: isMobile,
             },
           }
         );
       }
 
       // ── 1.5. INNER CONTENT SCROLL & IMAGE PARALLAX ───────────────────
+      const contentScrollEnd = isMobile ? "94% top" : "85% top";
+
       if (contentRef.current) {
         gsap.fromTo(
           contentRef.current,
@@ -193,14 +202,17 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
             y: "0vh",
           },
           {
-            y: "-200vh",
+            y: isMobile
+              ? () => -(contentRef.current!.scrollHeight - panel.clientHeight)
+              : "-200vh",
             ease: "none",
             force3D: true,
             scrollTrigger: {
               trigger: wrapper,
               start: "54% top",
-              end: "85% top",
+              end: contentScrollEnd,
               scrub: 1,
+              invalidateOnRefresh: isMobile,
             },
           }
         );
@@ -219,7 +231,7 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
             scrollTrigger: {
               trigger: wrapper,
               start: "54% top",
-              end: "85% top",
+              end: contentScrollEnd,
               scrub: 0.5,
             },
           }
@@ -342,6 +354,7 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
       {/* ── Intro overlay: About me button + side labels ── */}
       <div
         ref={introRef}
+        className="about-intro-overlay"
         style={{
           position: "absolute",
           inset: 0,
@@ -354,6 +367,7 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
       >
         {/* Left label */}
         <div
+          className="about-intro-label about-intro-label--scroll"
           style={{
             position: "absolute",
             left: "clamp(2rem, 5vw, 6rem)",
@@ -375,7 +389,10 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
         </div>
 
         {/* Centre: pill + arrow circle */}
-        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+        <div
+          className="about-intro-button"
+          style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
+        >
           <div
             style={{
               background: "#ffffff",
@@ -421,6 +438,7 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
 
         {/* Right label */}
         <div
+          className="about-intro-label about-intro-label--story"
           style={{
             position: "absolute",
             right: "clamp(2rem, 5vw, 6rem)",
@@ -467,7 +485,7 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
           <div
             style={{
               width: "100%",
-              height: "100vh",
+              height: "100dvh",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -487,7 +505,7 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
           <div
             style={{
               width: "100%",
-              height: "100vh",
+              height: "100dvh",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -620,7 +638,7 @@ export default function AboutMe({ wrapperRef }: AboutMeProps) {
           <div
             style={{
               width: "100%",
-              height: "100vh",
+              height: "100dvh",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",

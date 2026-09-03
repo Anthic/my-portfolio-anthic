@@ -5,21 +5,26 @@ import { gsap } from "@/lib/gsap";
 import type { IconType } from "react-icons";
 import {
   SiHuggingface,
+  SiDocker,
+  SiFastapi,
   SiJupyter,
   SiLangchain,
   SiLanggraph,
   SiNextdotjs,
   SiNodedotjs,
   SiOpenrouter,
+  SiMongodb,
   SiPandas,
   SiPlotly,
   SiPostgresql,
   SiPython,
+  SiPytorch,
   SiR,
   SiReact,
   SiScipy,
   SiScikitlearn,
   SiTensorflow,
+  SiTypescript,
 } from "react-icons/si";
 
 type ServiceIcon = { label: string; Icon: IconType; color: string };
@@ -38,10 +43,12 @@ const services: Service[] = [
     leftLogos: [
       { label: "React", Icon: SiReact, color: "#61DAFB" },
       { label: "Next.js", Icon: SiNextdotjs, color: "#F6F0F0" },
+      { label: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
     ],
     rightLogos: [
       { label: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
       { label: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
+      { label: "Docker", Icon: SiDocker, color: "#2496ED" },
     ],
   },
   {
@@ -50,10 +57,12 @@ const services: Service[] = [
     leftLogos: [
       { label: "Hugging Face", Icon: SiHuggingface, color: "#FFD21E" },
       { label: "LangChain", Icon: SiLangchain, color: "#43C8C8" },
+      { label: "Python", Icon: SiPython, color: "#3776AB" },
     ],
     rightLogos: [
       { label: "LangGraph", Icon: SiLanggraph, color: "#7C3AED" },
       { label: "OpenRouter", Icon: SiOpenrouter, color: "#FF4B00" },
+      { label: "FastAPI", Icon: SiFastapi, color: "#009688" },
     ],
   },
   {
@@ -62,10 +71,12 @@ const services: Service[] = [
     leftLogos: [
       { label: "Python", Icon: SiPython, color: "#3776AB" },
       { label: "TensorFlow", Icon: SiTensorflow, color: "#FF6F00" },
+      { label: "PyTorch", Icon: SiPytorch, color: "#EE4C2C" },
     ],
     rightLogos: [
       { label: "scikit-learn", Icon: SiScikitlearn, color: "#F7931E" },
       { label: "Pandas", Icon: SiPandas, color: "#A8C6FA" },
+      { label: "MongoDB", Icon: SiMongodb, color: "#47A248" },
     ],
   },
   {
@@ -74,10 +85,12 @@ const services: Service[] = [
     leftLogos: [
       { label: "R", Icon: SiR, color: "#276DC3" },
       { label: "Jupyter", Icon: SiJupyter, color: "#F37626" },
+      { label: "Python", Icon: SiPython, color: "#3776AB" },
     ],
     rightLogos: [
       { label: "SciPy", Icon: SiScipy, color: "#8CAAE6" },
       { label: "Plotly", Icon: SiPlotly, color: "#3F4F75" },
+      { label: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
     ],
   },
 ];

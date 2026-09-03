@@ -27,6 +27,7 @@ export default function ScrollHijackSection({
     if (!wrapper || !sticky || !track || !trigger) return;
 
     const ctx = gsap.context(() => {
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
       const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
@@ -65,17 +66,16 @@ export default function ScrollHijackSection({
       slideTl
         .fromTo(
           track,
-          { x: "0vw" },
-          {
-            x: "-100vw",
-            ease: "none",
-          }
+          isMobile ? { yPercent: 0 } : { x: "0vw" },
+          isMobile
+            ? { yPercent: -50, ease: "none" }
+            : { x: "-100vw", ease: "none" }
         );
 
       // ── EXIT: sticky panel shrinks as next section arrives ───────────────
       ScrollTrigger.create({
         trigger: wrapper,
-        start: "85% top",
+        start: isMobile ? "95% top" : "85% top",
         end: "bottom top",
         scrub: 1,
         onUpdate: (self) => {
@@ -100,11 +100,13 @@ export default function ScrollHijackSection({
     <div
       ref={wrapperRef}
       id="about"
+      className="scroll-hijack-wrapper"
       style={{ position: "relative", height: "800vh" }}
     >
       {/* ── STICKY VIEWPORT: pinned by GSAP ScrollTrigger ──────────────── */}
       <div
         ref={stickyRef}
+        className="scroll-hijack-sticky"
         style={{
           position: "sticky",
           top: 0,
@@ -119,6 +121,7 @@ export default function ScrollHijackSection({
         {/* ── HORIZONTAL TRACK: 200vw — GSAP animates x ─────────────────── */}
         <div
           ref={trackRef}
+          className="scroll-hijack-track"
           style={{
             display: "flex",
             width: "200vw",
@@ -128,6 +131,7 @@ export default function ScrollHijackSection({
         >
           {/* ── PANEL A: Professional Statistics ─────────────────────────── */}
           <div
+            className="scroll-hijack-panel"
             style={{ width: "100vw", flexShrink: 0, height: "100%", overflow: "hidden" }}
             aria-hidden={isAboutVisible}
           >
@@ -136,6 +140,7 @@ export default function ScrollHijackSection({
 
           {/* ── PANEL B: About Me ─────────────────────────────────────────── */}
           <div
+            className="scroll-hijack-panel"
             style={{ width: "100vw", flexShrink: 0, height: "100%" }}
             aria-hidden={!isAboutVisible}
           >
